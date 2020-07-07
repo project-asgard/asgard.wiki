@@ -157,7 +157,7 @@ module load cmake/3.17.3 cuda/10.1.243 gcc/7.4.0 openblas/0.3.9-omp spectrum-mpi
 #export OMP_NUM_THREADS=42
 #export OMP_PROC_BIND=spread
 #export OMP_PLACES=cores
-#jsrun -n 1 -a 1 -c 42 -g 1 ${PWD}/build/asgard -p continuity_6 -l 3 -d 4
+#jsrun -n 1 -a 1 -c 42 -g 1 -d packed -b rs ${PWD}/build/asgard -p continuity_6 -l 3 -d 4
 
 ##To run the code using multiple MPI ranks, with 1 GPU per rank:
 #export OMP_NUM_THREADS=1
