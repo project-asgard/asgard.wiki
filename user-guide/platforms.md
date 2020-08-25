@@ -11,6 +11,26 @@ ctest
 ./asgard
 ```
 
+## Fusiont5 Development Machine (ORNL)
+
+### setup environment:
+```
+source /home/dg6/spack/share/spack/setup-env.sh
+module load openmpi-3.1.2-gcc-7.3.0-zz5232w
+module load cuda-10.0.130-gcc-7.3.0-s6ervyw
+module load cmake-3.12.2-gcc-7.3.0-duokccd
+```
+
+### build asgard:
+```
+git clone https://github.com/project-asgard/asgard.git
+cd asgard && mkdir build && cd build
+cmake ../ -DASGARD_USE_CUDA=1
+make
+ctest
+./asgard
+```
+
 ## Cori GPU Node (NERSC)
 
 1. Access the Cori login node:
