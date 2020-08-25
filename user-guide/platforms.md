@@ -13,12 +13,31 @@ ctest
 
 ## Fusiont5 Development Machine (ORNL)
 
-### setup environment:
+### prepare environment:
 ```
 source /home/dg6/spack/share/spack/setup-env.sh
 module load openmpi-3.1.2-gcc-7.3.0-zz5232w
 module load cuda-10.0.130-gcc-7.3.0-s6ervyw
 module load cmake-3.12.2-gcc-7.3.0-duokccd
+```
+
+### build asgard:
+```
+git clone https://github.com/project-asgard/asgard.git
+cd asgard && mkdir build && cd build
+cmake ../ -DASGARD_USE_CUDA=1
+make
+ctest
+./asgard
+```
+
+## Fusiont6 Development Machine (ORNL)
+
+### prepare environment:
+```
+module load cmake-3.15.3-gcc-7.4.0-i44ddvb
+module load cuda-10.2.89-gcc-7.4.0-hzby2dv
+module load openmpi-3.1.5-gcc-7.4.0-s4r4ogv
 ```
 
 ### build asgard:
