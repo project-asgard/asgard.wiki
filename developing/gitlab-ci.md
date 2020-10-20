@@ -1,3 +1,5 @@
+# CI has been replaced with AWS CodeBuild - leaving this here for future reference.
+
 **!!! this page is just working scratch notes - not really useful to anyone !!!**
 
 CI is being handled manually by MR approvers/mergers. Gitlab will gain the capability to CI un-merged code from forks in Q1/Q2 of next year.
