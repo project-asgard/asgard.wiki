@@ -105,7 +105,7 @@ phases:
     # - paths
 ```
 
-run the build to establish webhook in Github. a webhook for the build should appear in https://github.com/[project]/[repo]/settings/hooks. you can click on webhooks to view the payload/response for triggering events, helpful for debugging.
+run the build to establish webhook in Github. a webhook for the build should appear in https://github.com/[project]/[repo]/settings/hooks. you can click on webhooks to view the payload/response for triggering events, helpful for debugging. clicking edit will allow you to change triggering events - at least pull request and push should be enabled.
 
 finally, update branch protection rules at https://github.com/[project]/[repo]/settings/hooks and click the checkboxes for any builds you want to require before merge.
 
