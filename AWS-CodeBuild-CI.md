@@ -1,4 +1,4 @@
-## Notes on automated testing with webhooks and AWS Codebuild.
+## Notes on automated testing with webhooks and AWS CodeBuild.
 
 #### first, push containers to AWS Elastic Cloud Repository (ECR) to provide testing context (see https://github.com/project-asgard/containers).
 
