@@ -8,7 +8,7 @@
 
 `aws ecr get-login-password --region us-east-2 | docker login --username AWS --password-stdin 598751968580.dkr.ecr.us-east-2.amazonaws.com`
 
-* define Dockerfile and build each docker container
+* define Dockerfile and build each image
 
 note: I had to update docker to enable swap to build successfully
  
