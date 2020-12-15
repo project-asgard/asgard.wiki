@@ -1,4 +1,4 @@
-## Notes on automated testing with webhooks and AWS CodeBuild.
+## Notes on automated testing setup with webhooks and AWS CodeBuild.
 
 #### first, push containers to AWS Elastic Cloud Repository (ECR) to provide testing context (see https://github.com/project-asgard/containers).
 
@@ -12,7 +12,7 @@
 
 note: I had to update docker to enable swap to build successfully
  
-also: asgard-containers is my repo name
+also: asgard-containers is my ECR repo name
 
 from directory containing Dockerfile: `docker build -t [image_name] .`
 
@@ -20,7 +20,7 @@ from directory containing Dockerfile: `docker build -t [image_name] .`
 
 `docker tag [image_name]:latest 598751968580.dkr.ecr.us-east-2.amazonaws.com/asgard-containers:[image_name]`
 
-* push to ecr
+* push to ECR
 
 `docker push 598751968580.dkr.ecr.us-east-2.amazonaws.com/asgard-containers:[image_name]`
 
@@ -116,5 +116,39 @@ clicking edit will allow you to change triggering events - at least pull request
 click the checkboxes for any builds you want to require before merge.
 
 
+## How to add or modify automated tests
 
+### (using the web management console. For AWS CLI method, see https://docs.aws.amazon.com/cli/latest/reference/codebuild/index.html.)
+
+
+* log in to the AWS management console: https://console.aws.amazon.com.
+* click CodeBuild link.
+![](images/codebuild_landing.png)
+
+### editing a build project
+
+From CodeBuild landing page, you can click on an existing build project name (e.g., `asgard-unit-gxx`) to edit its configuration or view its history.
+
+![](images/codebuild_example.png)
+
+The edit button on this page has several options, but the most important are: 
+
+* Configuration - allows for naming the project. also, checkbox "enable build badges" must be enabled to add as CI badge in Github.
+
+* Source - where AWS will fetch code from (Github repository). an access badge has been generated from Github and added to CodeBuild for authentication. also defines the triggering events for the build project. For us, these events are PULL_REQUEST_CREATED and _UPDATED, and merge into develop branch. This section also contains whitelist rules that disable all builds unless the developer's Github userid is listed in the rules.
+
+* Environment - test context, as defined by a container in Elastic Cloud Registry (ECR). adding packages/dependencies requires updating container files in ECR (accessible from the management console.
+
+* Buildspec - this is where test actions to run after the environment has been deployed are scripted.
+
+* Logs - option to output logs to CloudWatch should be checked so that build logs are stored.
+
+
+### adding a build project
+
+![](images/codebuild_landing.png)
+
+You can click on the orange "Create Build Project" button on the CodeBuild landing page to define a new project. 
+
+See "create build project in codebuild" section above for notes on how to configure a new project. If the build project requires additional dependencies, our ECR containers will need to be updated. there are notes for how to build, tag, and push an image above. please open an issue if additional information is needed.
 
