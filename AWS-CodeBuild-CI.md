@@ -1,6 +1,8 @@
 ## Notes on automated testing setup with webhooks and AWS CodeBuild.
 
-#### first, push containers to AWS Elastic Cloud Repository (ECR) to provide testing context (see https://github.com/project-asgard/containers).
+#### 1) push containers to AWS Elastic Cloud Repository (ECR) to provide testing context
+
+* (see https://github.com/project-asgard/containers)
 
 * create access token/secret from AWS IAM and run `aws configure` to input these credentials.
 
