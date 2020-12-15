@@ -27,7 +27,7 @@ from directory containing Dockerfile: `docker build -t [image_name] .`
 `docker push 598751968580.dkr.ecr.us-east-2.amazonaws.com/asgard-containers:[image_name]`
 
 
-#### next, get access token from github
+#### 2) get access token from github
 
 * navigate to https://github.com/settings/tokens
 
@@ -38,7 +38,7 @@ from directory containing Dockerfile: `docker build -t [image_name] .`
 * create new personal access token with repo and repo hook scopes enabled
 
 
-#### finally, create build projects in codebuild
+#### 3) create build projects in codebuild
 
 note: started from example at: https://docs.aws.amazon.com/codebuild/latest/userguide/sample-ecr.html
 
@@ -120,14 +120,14 @@ click the checkboxes for any builds you want to require before merge.
 
 ## How to add or modify automated tests
 
-### (using the web management console. For AWS CLI method, see https://docs.aws.amazon.com/cli/latest/reference/codebuild/index.html.)
+* using the web management console. For AWS CLI method, see https://docs.aws.amazon.com/cli/latest/reference/codebuild/index.html.
 
 
 * log in to the AWS management console: https://console.aws.amazon.com.
 * click CodeBuild link.
 ![](images/codebuild_landing.png)
 
-### editing a build project
+#### editing a build project
 
 From CodeBuild landing page, you can click on an existing build project name (e.g., `asgard-unit-gxx`) to edit its configuration or view its history.
 
@@ -146,11 +146,11 @@ The edit button on this page has several options, but the most important are:
 * Logs - option to output logs to CloudWatch should be checked so that build logs are stored.
 
 
-### adding a build project
+#### adding a build project
 
 ![](images/codebuild_landing.png)
 
 You can click on the orange "Create Build Project" button on the CodeBuild landing page to define a new project. 
 
-See "create build project in codebuild" section above for notes on how to configure a new project. If the build project requires additional dependencies, our ECR containers will need to be updated. there are notes for how to build, tag, and push an image above. please open an issue if additional information is needed.
+See "create build project in codebuild" section above for notes on how to configure a new project. If the build project requires additional dependencies, our ECR containers will need to be updated. there are notes for how to build, tag, and push an image above (https://github.com/project-asgard/asgard/wiki/AWS-CodeBuild-CI#1-push-containers-to-aws-elastic-cloud-repository-ecr-to-provide-testing-context). please open an issue if additional information is needed.
 
