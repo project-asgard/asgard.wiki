@@ -12,7 +12,7 @@
 
 note: I had to update docker to enable swap to build successfully
  
-also: asgard-containers is my repo name
+also: asgard-containers is my ECR repo name
 
 from directory containing Dockerfile: `docker build -t [image_name] .`
 
@@ -20,7 +20,7 @@ from directory containing Dockerfile: `docker build -t [image_name] .`
 
 `docker tag [image_name]:latest 598751968580.dkr.ecr.us-east-2.amazonaws.com/asgard-containers:[image_name]`
 
-* push to ecr
+* push to ECR
 
 `docker push 598751968580.dkr.ecr.us-east-2.amazonaws.com/asgard-containers:[image_name]`
 
