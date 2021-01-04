@@ -121,7 +121,7 @@ click the checkboxes for any builds you want to require before merge.
 
 ## How to add or modify automated tests
 
-* using the web management console. For AWS CLI method, see https://docs.aws.amazon.com/cli/latest/reference/codebuild/index.html.
+* using the web management console. For AWS CLI method, see https://awscli.amazonaws.com/v2/documentation/api/latest/reference/codebuild/index.html.
 
 
 * log in to the AWS management console: https://console.aws.amazon.com.
