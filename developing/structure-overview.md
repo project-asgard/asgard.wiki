@@ -79,6 +79,7 @@ The class diagrams of the classes in [pde/pde_base.hpp](https://github.com/proje
 [[images/ClassDiagrams/pde_base.hpp/term.png]]
 
 The diagrams below are three examples for the other classes in [pde](https://github.com/project-asgard/asgard/blob/develop/src/pde/) for PDE_continuity, PDE_diffusion, and PDE_fokkerplanck, respectively.
+
 [[images/ClassDiagrams/PDE_continuity_3d.png]]
 [[images/ClassDiagrams/PDE_diffusion_2d.png]]
 [[images/ClassDiagrams/PDE_fokkerplanck_1d_4p3.png]]
