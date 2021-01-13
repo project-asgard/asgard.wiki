@@ -65,20 +65,20 @@ Unified Modeling Language (UML) Class diagrams were prepared to analyze the stru
 ## distribution
 The class diagrams of the classes in [distribution.hpp](https://github.com/project-asgard/asgard/blob/develop/src/distribution.hpp) are as follows.
 
-![element_subgrid](images/ClassDiagrams/distribution.hpp/element_subgrid.png)
-![grid_limits](images/ClassDiagrams/distribution.hpp/grid_limits.png)
-![message](images/ClassDiagrams/distribution.hpp/message.png)
+[[images/ClassDiagrams/distribution.hpp/element_subgrid.png]]
+[[images/ClassDiagrams/distribution.hpp/grid_limits.png]]
+[[images/ClassDiagrams/distribution.hpp/message.png]]
 
 ## pde
 The class diagrams of the classes in [pde/pde_base.hpp](https://github.com/project-asgard/asgard/blob/develop/src/pde/pde_base.hpp) are as follows.
 
-![dimension](images/ClassDiagrams/pde_base.hpp/dimension.png)
-![partial_term](images/ClassDiagrams/pde_base.hpp/partial_term.png)
-![PDE](images/ClassDiagrams/pde_base.hpp/PDE.png)
-![source](images/ClassDiagrams/pde_base.hpp/source.png)
-![term](images/ClassDiagrams/pde_base.hpp/term.png)
+[[images/ClassDiagrams/pde_base.hpp/dimension.png]]
+[[images/ClassDiagrams/pde_base.hpp/partial_term.png]]
+[[images/ClassDiagrams/pde_base.hpp/PDE.png]]
+[[images/ClassDiagrams/pde_base.hpp/source.png]]
+[[images/ClassDiagrams/pde_base.hpp/term.png]]
 
-The diagrams below are three examples for the other classes in [pde](https://github.com/project-asgard/asgard/blob/develop/src/pde/) for PDE_continuity, PDE_diffusion, and PDE_fokkerplanck, respectively. All other class diagrams can be found in [images/ClassDiagrams](images/ClassDiagrams).
-![PDE_continuity_3d](images/ClassDiagrams/PDE_continuity_3d.png)
-![PDE_diffusion_2d](images/ClassDiagrams/PDE_diffusion_2d.png)
-![PDE_fokkerplanck_1d_4p3](images/ClassDiagrams/PDE_fokkerplanck_1d_4p3.png)
+The diagrams below are three examples for the other classes in [pde](https://github.com/project-asgard/asgard/blob/develop/src/pde/) for PDE_continuity, PDE_diffusion, and PDE_fokkerplanck, respectively.
+[[images/ClassDiagrams/PDE_continuity_3d.png]]
+[[images/ClassDiagrams/PDE_diffusion_2d.png]]
+[[images/ClassDiagrams/PDE_fokkerplanck_1d_4p3.png]]
