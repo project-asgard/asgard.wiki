@@ -14,7 +14,8 @@ ctest
 ./asgard
 ```
 
-## OSX (tested on Mojave)
+## OSX (Mojave)
+The homebrew based install of openblas in the Catalina instructions above also likely work here - but I've not tested it. 
 ```
 git clone https://github.com/project-asgard/asgard.git
 cd asgard
