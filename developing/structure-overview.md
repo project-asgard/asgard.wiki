@@ -58,3 +58,27 @@ generated with:
 $ cmake .. --graphviz=struct.dot
 $ dot -Tpng struct.dot.asgard -o asgard_structure.png
 ```
+
+# UML Class diagrams
+Unified Modeling Language (UML) Class diagrams were prepared to analyze the structures of the classes used in ASGarD. The diagram shows the name of the class on top, class members (attributes) below that, and class member functions (methods) at the bottom. `+`, and `-` indicate public, and private access specifiers, respectively. These diagrams were created and can be edited using [LibreOffice Vanilla](https://wiki.documentfoundation.org/LibreOffice_Vanilla_for_Mac), and these editable files have `.odg` extensions. 
+
+## distribution
+The class diagrams of the classes in [distribution.hpp](https://github.com/project-asgard/asgard/blob/develop/src/distribution.hpp) are as follows.
+
+![element_subgrid](images/ClassDiagrams/distribution.hpp/element_subgrid.png)
+![grid_limits](images/ClassDiagrams/distribution.hpp/grid_limits.png)
+![message](images/ClassDiagrams/distribution.hpp/message.png)
+
+## pde
+The class diagrams of the classes in [pde/pde_base.hpp](https://github.com/project-asgard/asgard/blob/develop/src/pde/pde_base.hpp) are as follows.
+
+![dimension](images/ClassDiagrams/pde_base.hpp/dimension.png)
+![partial_term](images/ClassDiagrams/pde_base.hpp/partial_term.png)
+![PDE](images/ClassDiagrams/pde_base.hpp/PDE.png)
+![source](images/ClassDiagrams/pde_base.hpp/source.png)
+![term](images/ClassDiagrams/pde_base.hpp/term.png)
+
+The diagrams below are three examples for the other classes in [pde](https://github.com/project-asgard/asgard/blob/develop/src/pde/) for PDE_continuity, PDE_diffusion, and PDE_fokkerplanck, respectively. All other class diagrams can be found in [images/ClassDiagrams](images/ClassDiagrams).
+![PDE_continuity_3d](images/ClassDiagrams/PDE_continuity_3d.png)
+![PDE_diffusion_2d](images/ClassDiagrams/PDE_diffusion_2d.png)
+![PDE_fokkerplanck_1d_4p3](images/ClassDiagrams/PDE_fokkerplanck_1d_4p3.png)
