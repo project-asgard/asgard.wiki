@@ -1,4 +1,19 @@
 # Specific build instructions
+## OSX (Catalina - tested on AWS)
+Assumes homebrew is installed, which it is by default on the AWS instances. 
+```
+brew install cmake
+brew install openblas
+git clone https://github.com/project-asgard/asgard.git
+cd asgard
+mkdir build
+cd build
+cmake .. -DASGARD_CXX_COMPILER=gcc-10
+make
+ctest
+./asgard
+```
+
 ## OSX (tested on Mojave)
 ```
 git clone https://github.com/project-asgard/asgard.git
