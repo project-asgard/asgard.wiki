@@ -8,7 +8,7 @@ git clone https://github.com/project-asgard/asgard.git
 cd asgard
 mkdir build
 cd build
-cmake .. -DCMAKE_CXX_COMPILER=gcc-10 -DASGARD_BLAS_PATH=/usr/local/opt/openblas
+cmake .. -DCMAKE_CXX_COMPILER=g++-10 -DASGARD_BLAS_PATH=/usr/local/opt/openblas
 make
 ctest
 ./asgard
