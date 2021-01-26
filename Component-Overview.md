@@ -64,7 +64,7 @@ Provides storage for fixed-size list of pointers to same-sized matrices for `bat
 
 Given the operands for a kronmult (a list of matrices and a vector), as well as some externally allocated temporary workspace, the `batch_chain` class internally constructs `batch` members for `batched_gemm`. The `execute` member actually performs the multiplications by calling into the `lib_dispatch` component. Currently, only used for real space transform.  
 
-* function ‘batched_gemm`/`batched_gemv`
+* function `batched_gemm` / `batched_gemv`
 
 Thin layer over `lib_dispatch` functions with the same name; `lib_dispatch` accepts BLAS-style arguments, so these functions translate/setup for those calls. 
 
