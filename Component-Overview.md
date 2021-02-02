@@ -82,7 +82,7 @@ This entire component is likely to be removed in the future. `build_system_matri
 
 Some problems require the application (by addition) of boundary condition vectors to the solution vector at every timestep. This component a) generates unscaled boundary condition vectors and b) provides functions that scale the boundary condition vectors for the current time. The mathematical/physical significance of these vectors has not generally been understood on the C++ development side, but the above description demonstrates the most salient features of these vectors for C++ development: boundary condition vectors are tied to the current problem and grid (and so must be regenerated after adapting the grid), and must be scaled for time before addition to the solution vector. These features are shared with source vectors, although the implementations are different.
 
-### primary classes/functions
+#### primary classes/functions
 
 *  function `make_unscaled_bc_parts`
 
@@ -92,7 +92,7 @@ Given a PDE and grid, returns a pair of “unscaled_bc_parts” representing the
 
 Accepts the unscaled boundary conditions and current time as input, and scales the vectors appropriately.
 
-### notes for improvement
+#### notes for improvement
 
 * This component has a strange interface – an unscaled boundary condition vector is represented by a vector of vectors of vectors of `fk::vectors`. This three level nesting is the result of each partial term in each term in each dimension contributing to the solution. However, we already have that exact structure in the PDE class – the PDE contains dimensions and terms that contain partial terms. Rather than existing in an isolated component, each partial term should be responsible for producing its own unscaled part, and the PDE should be responsible for providing the boundary condition vector. Housing source/boundary condition vector storage and generation in the PDE class makes sense logically, would declutter the API, and provide an opportunity to refactor these functions (which could stand a rewrite). The creation and application of source vectors is somewhat similar, and should also probably be consolidated in the PDE class.
 
