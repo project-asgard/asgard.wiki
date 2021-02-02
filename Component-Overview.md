@@ -95,3 +95,28 @@ Accepts the unscaled boundary conditions and current time as input, and scales t
 ### notes for improvement
 
 * This component has a strange interface – an unscaled boundary condition vector is represented by a vector of vectors of vectors of `fk::vectors`. This three level nesting is the result of each partial term in each term in each dimension contributing to the solution. However, we already have that exact structure in the PDE class – the PDE contains dimensions and terms that contain partial terms. Rather than existing in an isolated component, each partial term should be responsible for producing its own unscaled part, and the PDE should be responsible for providing the boundary condition vector. Housing source/boundary condition vector storage and generation in the PDE class makes sense logically, would declutter the API, and provide an opportunity to refactor these functions (which could stand a rewrite). The creation and application of source vectors is somewhat similar, and should also probably be consolidated in the PDE class.
+
+### coefficients
+
+#### overview
+
+Each PDE defines dimension-many coefficient matrices (sometimes called operator matrices”) for each partial term. These partial term matrices are chained together by matrix multiplication to form a single coefficient matrix for each term and dimension. These matrices are square, dense, and `2^level * degree` in size. 
+
+Information from `elements::table` is used to draw values from these matrices for either 1) building the system matrix for implicit time advance or 2) performing system matrix/state vector multiplication for explicit time advance (or, in future, implicit time advance driven by iterative solve). Specifically, each element in the table contains a series of coordinates that designate, for each dimension, where that element should index into the coefficient matrices. 
+
+Currently, all coefficients are stored from construction onward on the GPU (if ASGarD is built to use GPUs). Only time-independent coefficients are supported at present, but we expect to support time-dependent coefficients as well.
+
+#### primary classes/functions
+
+* function `generate_all_coefficients`
+
+Takes an input/output `PDE<P>` argument and fills its coefficient matrices by generating all partial term coefficient matrices for each and chaining them together by multiplication.
+
+* function `generate_coefficients`
+
+Generates one partial term coefficient matrix. Invoked from `generate_all_coefficients`.
+
+#### notes for improvement
+
+A PDE’s coefficients (at least, the time-independent ones) should be constructed when the PDE is built (RAII). There is no great reason this is not already done. Aside from that, matrix coefficient generation and update functions could easily (and probably should) be member functions of the PDE class. This rework could take place when the planned overhaul of the `PDE` class occurs.
+
