@@ -94,7 +94,7 @@ Accepts the unscaled boundary conditions and current time as input, and scales t
 
 #### notes for improvement
 
-* This component has a strange interface – an unscaled boundary condition vector is represented by a vector of vectors of vectors of `fk::vectors`. This three level nesting is the result of each partial term in each term in each dimension contributing to the solution. However, we already have that exact structure in the PDE class – the PDE contains dimensions and terms that contain partial terms. Rather than existing in an isolated component, each partial term should be responsible for producing its own unscaled part, and the PDE should be responsible for providing the boundary condition vector. Housing source/boundary condition vector storage and generation in the PDE class makes sense logically, would declutter the API, and provide an opportunity to refactor these functions (which could stand a rewrite). The creation and application of source vectors is somewhat similar, and should also probably be consolidated in the PDE class.
+This component has a strange interface – an unscaled boundary condition vector is represented by a vector of vectors of vectors of `fk::vectors`. This three level nesting is the result of each partial term in each term in each dimension contributing to the solution. However, we already have that exact structure in the PDE class – the PDE contains dimensions and terms that contain partial terms. Rather than existing in an isolated component, each partial term should be responsible for producing its own unscaled part, and the PDE should be responsible for providing the boundary condition vector. Housing source/boundary condition vector storage and generation in the PDE class makes sense logically, would declutter the API, and provide an opportunity to refactor these functions (which could stand a rewrite). The creation and application of source vectors is somewhat similar, and should also probably be consolidated in the PDE class.
 
 ### coefficients
 
@@ -119,4 +119,70 @@ Generates one partial term coefficient matrix. Invoked from `generate_all_coeffi
 #### notes for improvement
 
 A PDE’s coefficients (at least, the time-independent ones) should be constructed when the PDE is built (RAII). There is no great reason this is not already done. Aside from that, matrix coefficient generation and update functions could easily (and probably should) be member functions of the PDE class. This rework could take place when the planned overhaul of the `PDE` class occurs.
+
+### distribution
+
+#### overview
+
+The distribution component handles communication between MPI ranks when ASGarD is run with multiple ranks (nodes/GPUs). ASGarD expects one rank per GPU when built to use GPUs. To simplify problem decomposition, we also currently require an even or perfect square number of ranks. If an odd/nonsquare number of ranks is used, ASGarD will detect this condition and “round down” to the nearest valid number of ranks. Note ASGarD’s distribution only handles the explicit time advance case for now; running implicit time advance with multiple ranks will produce an error message and early exit.
+
+ASGarD decomposes the problem across ranks by decomposing the element grid (see `elements` section), since each element connection contains the information needed to produce a partial solution. We divide the grid into rectangular subgrids as “squarely” as possible given the number of ranks ASGarD is run with (see `get_num_subgrid_cols` function). We tile these squares in row major order over the element grid, assigning the element connections within each tile to a single rank. The last subgrid in each tile row may be smaller than the others, as the number of elements may not divide the tile size. 
+
+The current implementation will produce tiles containing at least as many tile rows as tile columns (i.e., there will be at least as many vertical lines as there are horizontal lines dividing the elment grid). All subgrids within a tile row will write (additively) to coefficients in the same region of `y`. So, each tile row must update `y` atomically (current approach) or write separately and reduce into `y` (previous approach). All subgrids within a tile column will read from the same segment of `x`. 
+
+Two major interprocess communication tasks are required by ASGarD and provided by this component – 1) decomposing/distributing the solution vector and 2) distributing changes to `elements::table` after element grid adaptation. The first task is accomplished by a balanced pairing of senders with receivers, where senders write to the region of `y` that receivers need for the next timestep `x`. Once this pairing is complete, point-to-point communication is used to exchange vector segments. The second task is accomplished by all-to-all communication to form consensus on the new element table, followed by a redistribution of `x` such that all ranks have the information they need for the next timestep. Task 1 code was implemented first, followed by task 2. Efforts were made to consolidate/share code between these two tasks, but some duplication exists as a result of dissatisfaction with task 1 implementation.
+
+#### primary classes/functions
+
+* helper struct `node_out`
+
+Allows for printing a message once for each node, so that output isn’t clobbered by every local rank’s output.
+
+* struct `message`
+
+Simple data object representing an MPI point-to-point message that should be sent. Fields for direction (send/receive), and a range of elements whose coefficients should be transferred.
+
+* function `get_plan`
+
+Generates a map from each rank number (0, .. , n-1 for n ranks) to a subgrid representing all the element connections assigned to that rank. Invokes `get_subgrid` for each rank.
+
+##### task 1 functions
+
+* function `reduce_results`
+
+Deprecated since we use atomic update into `y` now. Previously, each rank within a tile row would use this function to reduce `y` by gathering each row member’s contribution.
+
+* function `exchange_results`
+
+Takes as input `source` (`y`), and `dest` (`x_next`) for each rank, as well as the distribution plan. Partners ranks and transfers data using MPI from senders `source` vector to receivers’ `dest` vector to ensure all ranks have correct `x_next` for the next timestep.
+
+* function `gather_errors`
+
+Gathers RMSE figures from all ranks on node, for display after each timestep.
+
+* function `gather_result`
+
+Gathers all coefficients in a single vector. Note we use a std::vector due to its 64 bit size field; our fk::vectors are currently 32-bit indexed.
+
+##### task 2 functions
+
+* function `get_global_max`
+
+Adaptivity threshold is based on max coefficient value; find maximum across all ranks.
+
+* function `distribute_table_changes`
+
+Share changes to element table across ranks.
+
+* function `redistribute_vector`
+
+After consolidating the new element table, redistribute `x` so that all ranks have coefficients (or zeros in the case of refined elements) for the next timestep. Old plan and new plan size should match; assumes elements are only appended to the list of active elements, or deleted with elements shifted left to fill deleted regions.
+
+#### notes for improvement
+
+* The helper functions for task 1 are unnecessarily complex (over engineered). Lots of simplification needed in pairing/partnering code.
+
+* Not in a namespace like the newer components. Should be placed in a `distribution::` namespace.
+
+* MPI performance has not been an emphasis for us, as we have focused on adding features/node local performance. Performance evaluation needed.
 
