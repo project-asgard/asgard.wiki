@@ -186,3 +186,37 @@ After consolidating the new element table, redistribute `x` so that all ranks ha
 
 * MPI performance has not been an emphasis for us, as we have focused on adding features/node local performance. Performance evaluation needed.
 
+### elements
+ 
+#### overview
+
+Each of the “elements” represented/managed by this component have three primary properties: 
+
+1) an arbitrary but consistent index in the list of active elements. This determines where each element `i` reads from the system state vector `x` (`x_i`) and writes to the next state `y` (`y_i`). 
+2) coordinates that determine where information from operators (coefficient matrices) should be retrieved to apply to `x_i` to yield `y_i`. Each element has dimension-many {level, cell} coordinates.
+3) a unique integral id used to identify elements.
+
+We assume full element connectivity, so for each pair of elements, a connection exists that represents some piece of the work that must be done to form the system matrix (implicit time advance) or apply the system matrix to the state vector (`Ax`, explicit time advance) to advance time. The `elements` component contains helper functions for working with elements, as well as the `elements::table` object that manages a list of active elements, their ordering, and their coordinates. 
+
+In short, each element connection is a unit of work that must be done to advance time. The part of the system matrix the element connection requires to advance time is row-indexed by the element’s ordering, and column-indexed by the connected element’s ordering. Consequently, `x_i` is indexed by the connected element’s ordering, and `y_i` is indexed by the element’s ordering. Elements contain coordinates that locate submatrices within the single-dimensional coefficient matrix portions required to advance from `x_i` to `y_i` when the system matrix is not explicitly formed.  See `kronmult` component.
+
+#### primary classes/functions
+
+* class `elements::table`
+
+Given a PDE and the number of hierarchical basis levels/basis degree, the `elements::table` constructor applies a sparsity rule to build a list of active elements. This class also includes functions to enable/disable elements when the element grid is adapted (see adaptivity component). `get_child_elements` function is provided to assist with refinement. 
+
+Element coordinates can be retrieved with the `get_coords` member function, but a flattened version of the element table (with all active coordinates stored contiguously in memory as ordered by the table) is also prepared to assist with on-device kronmult.
+
+* functions `map_to_id` and `map_to_coords`
+
+Translate between an elements’ unique integral id and coordinates.
+
+* functions `get_level_cell` and `get_1d_index`
+
+Translate between a {level, cell} coordinate and a unique id for that coordinate.
+
+#### notes for improvement
+
+This is one of the clearer components. One potential improvement is in the relationship between the `elements::table` and `adapt::distributed_grid`. The `distributed_grid` contains an element table member. This makes sense because the `distributed_grid` must add/remove elements from the table during adaptivity. However, the table can be retrieved with a simple getter. It would be better to provide a more limited interface.
+
