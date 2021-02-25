@@ -302,3 +302,37 @@ Adaptivity may increase/decrease the number of elements in the element grid (and
 The newest kronmult library handles decomposition and allocation internally; these parts of the `kronmult` component should eventually be stripped out. Performance regression testing should be used to ensure the new allocation scheme is performant relative to the current implementation.
 
 Optimizations could be made to pointer lists, as well. Given that we already have an ordering of elements, we could just use element number and offset from `x` and `y` to compute an elements `x_i`, `y_i`, and workspace position.
+
+### kronmult_cuda (in `src/device` directory)
+ 
+#### overview
+
+This short-sightedly named `kronmult_cuda` component (should be `kronmult_device`) contains the three functions that prepare for and call into the kronmult library (https://github.com/project-asgard/kronmult) to concurrently perform some number of kronmults (see `kronmult` component). These functions will be run on GPU if ASGARD_USE_CUDA is defined at build time, with fallback to OpenMP if it is not. So this component, along with the kronmult library, is the computational core of the code for explicit timestepping, and for iterative implicit stepping (once implemented).
+
+#### primary classes/functions
+
+* function `stage_inputs_kronmult`
+https://github.com/project-asgard/asgard/blob/d43b3bdaf64db8385d5035f558acad7683ad59cf/src/device/kronmult_cuda.hpp#L4
+
+Each kronmult uses one input workspace and one output workspace (see `kronmult` section). This function copies `x_i` into the workspace for each kronmult to provide the initial input for the kronmult’s matrix multiplication chain.
+
+* function `prepare_kronmult`
+https://github.com/project-asgard/asgard/blob/d43b3bdaf64db8385d5035f558acad7683ad59cf/src/device/kronmult_cuda.hpp#L8
+
+The prepare function builds pointer lists for each kronmult. These pointer lists include the position of operator submatrices and `x_i`/`y_i` segments for each kronmult. The kronmult library uses this information to read/store information in the expected place for each kronmult. 
+
+* function `call_kronmult`
+https://github.com/project-asgard/asgard/blob/d43b3bdaf64db8385d5035f558acad7683ad59cf/src/device/kronmult_cuda.hpp#L18
+
+Sends the pointer lists built by the prior routine to the kronmult library for computation. If built with CUDA, ASGarD utilizes one thread block for each kronmult.
+
+#### notes for improvement
+
+These kernels were profiled and optimized at the 2020 NERSC Hackathon, but additional optimization is possible. 
+
+Additionally, if we coordinate the ordering of elements between kronmult library and `kronmult_cuda` component, we could use base pointer + offset techniques to reduce pointer list sizes.
+
+Despite being added after our component namespace policy was implemented, this component is frustratingly not in its own namespace (unambiguously Tyler’s fault).
+
+Finally, we could “hipify” these kernels. Along with a “hipified” kronmult library and some other minor changes (e.g., warp/thread block sizing), we could then run ASGarD (explicit stepping) on AMD GPUs. In this case, we could generalize the component name to `kronmult_device` or similar.
+
