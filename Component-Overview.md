@@ -262,4 +262,17 @@ Physicists may require additional output information beyond the solution vector,
 
 Additionally, not designed to work in the distributed case. In this case, every local rank will write over its fellow local rank filenames. There is also no provision for writing the final solution gathered from all ranks.
 
+### kronmult
+ 
+#### overview
 
+This component provides an interface to `kronmult_cuda`, where the functions that handle the core computational kernel in explicit timestepping (and in future iterative implicit timestepping) – conceptually, `y = Ax`, where `A` is the system matrix representing PDE operators, `x` is the current state vector and `y` is the next state vector. For these routines, the tensor-encoded `A` is not explicitly formed. Instead, for each element connection, element coordinates are used to retrieve small, dense submatrices {`A_0`, … ,  `A_ndims-1`} from each single-dimensional operator matrix (tensor “factor” of `A`). For each element connection (and each term) we compute a “kronmult” (Kronecker product * vector): `y_i` = (`A_0` kron `A_1` kron … `A_ndims-1`) * `x_i`. We do not explicitly form the Kronecker product used to compute `y_i`; the artihmetic is reformulated as a series of small matrix-matrix multiplications.
+
+Kronmults are not actually performed by this component - `kronmult_cuda` handles that – but this component provides the necessary setup routines for problem decomposition and memory allocation.  
+
+#### primary classes/functions
+
+https://github.com/project-asgard/asgard/blob/d43b3bdaf64db8385d5035f558acad7683ad59cf/src/kronmult.hpp#L19
+
+
+#### notes for improvement
