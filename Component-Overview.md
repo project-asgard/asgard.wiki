@@ -1,4 +1,4 @@
-# Component Overview/Notes (as of v0.4.0)
+# Component Overview/Notes (as of v0.4.1)
 
 These notes are meant to provide a brief summary of ASGarD’s major code components. The goal in writing these is to document the code, but also to provide a place where math/physics professionals can add their insight to improve the team’s overall understanding of how the code works. So, this is not a closed writeup – please use your expertise to add detail and fix misconceptions.
 
@@ -11,6 +11,7 @@ These notes are meant to provide a brief summary of ASGarD’s major code compon
 #### primary classes/functions
 
 * class `distributed_grid`
+https://github.com/project-asgard/asgard/blob/d43b3bdaf64db8385d5035f558acad7683ad59cf/src/adapt.hpp#L37
 
 The `distributed_grid` is composed of the element table (from `elements` component) and the `distribution_plan` (`distribution` component) that maps each MPI rank in the simulation to the elements for which the rank must compute coefficients. In short, this class bundles information about the elements and how they are distributed, and provides functions to adapt the grid given the solution vector with elements’ coefficient values. 
 
@@ -31,10 +32,12 @@ Most computations within ASGarD are performed in wavelet space, but the PDEs we 
 #### primary classes/functions
 
 * function `operator_two_scale`
+https://github.com/project-asgard/asgard/blob/d43b3bdaf64db8385d5035f558acad7683ad59cf/src/basis.hpp#L15
 
 Deprecated. Explicitly forms the transform matrix. Uses `generate_multi_wavelets`, which is conceptually private but exposed in the interface for testing purposes.
 
 * class `wavelet_transform`
+https://github.com/project-asgard/asgard/blob/d43b3bdaf64db8385d5035f558acad7683ad59cf/src/basis.hpp#L32
 
 Constructor forms the dense blocks of the transform matrix. `apply` methods provide the result of matrix multiplication using these dense blocks.
 
@@ -57,18 +60,22 @@ The `batch` component is no longer used to drive explicit timestepping in `time_
 #### primary classes/functions
 
 * class `batch`
+https://github.com/project-asgard/asgard/blob/d43b3bdaf64db8385d5035f558acad7683ad59cf/src/batch.hpp#L16
 
 Provides storage for fixed-size list of pointers to same-sized matrices for `batched_gemm`. `assign_entry` interface stores pointer to `fk::matrix` with asserts/size checking; `assign_raw` stores a pointer without such checks. `assign_raw` was added after performance measurements showed that creating/destroying many matrix views can become costly (mostly due to reference counting using smart pointers in `fk::matrix` class). 
 
 * class `batch_chain`
+https://github.com/project-asgard/asgard/blob/d43b3bdaf64db8385d5035f558acad7683ad59cf/src/batch.hpp#L118
 
 Given the operands for a kronmult (a list of matrices and a vector), as well as some externally allocated temporary workspace, the `batch_chain` class internally constructs `batch` members for `batched_gemm`. The `execute` member actually performs the multiplications by calling into the `lib_dispatch` component. Currently, only used for real space transform.  
 
 * function `batched_gemm` / `batched_gemv`
+https://github.com/project-asgard/asgard/blob/d43b3bdaf64db8385d5035f558acad7683ad59cf/src/batch.hpp#L71
 
 Thin layer over `lib_dispatch` functions with the same name; `lib_dispatch` accepts BLAS-style arguments, so these functions translate/setup for those calls. 
 
 * function `build_system_matrix`
+https://github.com/project-asgard/asgard/blob/d43b3bdaf64db8385d5035f558acad7683ad59cf/src/batch.hpp#L147
 
 The implicit time advance is driven by solving the system matrix. Given the `elements::table` describing which elements are active, as well as the 1D coefficient matrices from the PDE class, this function explicitly constructs the system matrix.
 
@@ -85,10 +92,12 @@ Some problems require the application (by addition) of boundary condition vector
 #### primary classes/functions
 
 *  function `make_unscaled_bc_parts`
+https://github.com/project-asgard/asgard/blob/d43b3bdaf64db8385d5035f558acad7683ad59cf/src/boundary_conditions.hpp#L15
 
 Given a PDE and grid, returns a pair of “unscaled_bc_parts” representing the left and right unscaled boundary condition vectors. The start and stop element integer parameters are used to generate only part of the vectors; these parameters are used to generate only the part of the vector assigned to a rank in the distribution plan.
 
 * function `generate_scaled_bc` 
+https://github.com/project-asgard/asgard/blob/d43b3bdaf64db8385d5035f558acad7683ad59cf/src/boundary_conditions.hpp#L21
 
 Accepts the unscaled boundary conditions and current time as input, and scales the vectors appropriately.
 
@@ -109,10 +118,12 @@ Currently, all coefficients are stored from construction onward on the GPU (if A
 #### primary classes/functions
 
 * function `generate_all_coefficients`
+https://github.com/project-asgard/asgard/blob/d43b3bdaf64db8385d5035f558acad7683ad59cf/src/coefficients.hpp#L7
 
 Takes an input/output `PDE<P>` argument and fills its coefficient matrices by generating all partial term coefficient matrices for each and chaining them together by multiplication.
 
 * function `generate_coefficients`
+https://github.com/project-asgard/asgard/blob/d43b3bdaf64db8385d5035f558acad7683ad59cf/src/coefficients.hpp#L12
 
 Generates one partial term coefficient matrix. Invoked from `generate_all_coefficients`.
 
@@ -135,46 +146,56 @@ Two major interprocess communication tasks are required by ASGarD and provided b
 #### primary classes/functions
 
 * helper struct `node_out`
+https://github.com/project-asgard/asgard/blob/d43b3bdaf64db8385d5035f558acad7683ad59cf/src/distribution.hpp#L165
 
 Allows for printing a message once for each node, so that output isn’t clobbered by every local rank’s output.
 
 * struct `message`
+https://github.com/project-asgard/asgard/blob/d43b3bdaf64db8385d5035f558acad7683ad59cf/src/distribution.hpp#L199
 
 Simple data object representing an MPI point-to-point message that should be sent. Fields for direction (send/receive), and a range of elements whose coefficients should be transferred.
 
 * function `get_plan`
+https://github.com/project-asgard/asgard/blob/d43b3bdaf64db8385d5035f558acad7683ad59cf/src/distribution.hpp#L187
 
 Generates a map from each rank number (0, .. , n-1 for n ranks) to a subgrid representing all the element connections assigned to that rank. Invokes `get_subgrid` for each rank.
 
 ##### task 1 functions
 
 * function `reduce_results`
+https://github.com/project-asgard/asgard/blob/d43b3bdaf64db8385d5035f558acad7683ad59cf/src/distribution.hpp#L233
 
 Deprecated since we use atomic update into `y` now. Previously, each rank within a tile row would use this function to reduce `y` by gathering each row member’s contribution.
 
 * function `exchange_results`
+https://github.com/project-asgard/asgard/blob/d43b3bdaf64db8385d5035f558acad7683ad59cf/src/distribution.hpp#L243
 
 Takes as input `source` (`y`), and `dest` (`x_next`) for each rank, as well as the distribution plan. Partners ranks and transfers data using MPI from senders `source` vector to receivers’ `dest` vector to ensure all ranks have correct `x_next` for the next timestep.
 
 * function `gather_errors`
+https://github.com/project-asgard/asgard/blob/d43b3bdaf64db8385d5035f558acad7683ad59cf/src/distribution.hpp#L250
 
 Gathers RMSE figures from all ranks on node, for display after each timestep.
 
-* function `gather_result`
+* function `gather_results`
+https://github.com/project-asgard/asgard/blob/d43b3bdaf64db8385d5035f558acad7683ad59cf/src/distribution.hpp#L255
 
 Gathers all coefficients in a single vector. Note we use a std::vector due to its 64 bit size field; our fk::vectors are currently 32-bit indexed.
 
 ##### task 2 functions
 
 * function `get_global_max`
+https://github.com/project-asgard/asgard/blob/d43b3bdaf64db8385d5035f558acad7683ad59cf/src/distribution.hpp#L272
 
 Adaptivity threshold is based on max coefficient value; find maximum across all ranks.
 
 * function `distribute_table_changes`
+https://github.com/project-asgard/asgard/blob/d43b3bdaf64db8385d5035f558acad7683ad59cf/src/distribution.hpp#L276
 
 Share changes to element table across ranks.
 
 * function `redistribute_vector`
+https://github.com/project-asgard/asgard/blob/d43b3bdaf64db8385d5035f558acad7683ad59cf/src/distribution.hpp#L296
 
 After consolidating the new element table, redistribute `x` so that all ranks have coefficients (or zeros in the case of refined elements) for the next timestep. Old plan and new plan size should match; assumes elements are only appended to the list of active elements, or deleted with elements shifted left to fill deleted regions.
 
@@ -202,17 +223,20 @@ In short, each element connection is a unit of work that must be done to advance
 
 #### primary classes/functions
 
-* class `elements::table`
+* class `elements::table` (additional documentation in code)
+https://github.com/project-asgard/asgard/blob/d43b3bdaf64db8385d5035f558acad7683ad59cf/src/elements.hpp#L56
 
 Given a PDE and the number of hierarchical basis levels/basis degree, the `elements::table` constructor applies a sparsity rule to build a list of active elements. This class also includes functions to enable/disable elements when the element grid is adapted (see adaptivity component). `get_child_elements` function is provided to assist with refinement. 
 
 Element coordinates can be retrieved with the `get_coords` member function, but a flattened version of the element table (with all active coordinates stored contiguously in memory as ordered by the table) is also prepared to assist with on-device kronmult.
 
 * functions `map_to_id` and `map_to_coords`
+https://github.com/project-asgard/asgard/blob/d43b3bdaf64db8385d5035f558acad7683ad59cf/src/elements.hpp#L23
 
 Translate between an elements’ unique integral id and coordinates.
 
 * functions `get_level_cell` and `get_1d_index`
+https://github.com/project-asgard/asgard/blob/d43b3bdaf64db8385d5035f558acad7683ad59cf/src/elements.hpp#L16
 
 Translate between a {level, cell} coordinate and a unique id for that coordinate.
 
@@ -231,6 +255,7 @@ Some utility math functions may also be placed here, when they do not correspond
 #### primary classes/functions
 
 * BLAS-like functions (`scal`/`gemv`/`gemm`/`nrm2`/`copy`/`axpy`/etc.)
+https://github.com/project-asgard/asgard/blob/d43b3bdaf64db8385d5035f558acad7683ad59cf/src/fast_math.hpp#L156
 
 Perform BLAS operations on tensors.
 
@@ -247,10 +272,12 @@ This very small component wraps the HighFive header-only HDF5 library. Its only 
 #### primary classes/functions
 
 * `initialize_output_file` function
+https://github.com/project-asgard/asgard/blob/d43b3bdaf64db8385d5035f558acad7683ad59cf/src/io.hpp#L13
 
 Initializes an HDF5 dataspace and writes the initial condition to disk.
 
 * `update_output_file` function
+https://github.com/project-asgard/asgard/blob/d43b3bdaf64db8385d5035f558acad7683ad59cf/src/io.hpp#L43
 
 Writes the solution vector to disk.
 
