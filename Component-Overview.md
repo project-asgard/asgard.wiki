@@ -236,4 +236,30 @@ Perform BLAS operations on tensors.
 
 #### notes for improvement
 
-Could be extended as needed with more functionality – not all BLAS/ common BLAS extensions are available here.
+Could be extended as needed with more functionality – not all BLAS or common BLAS extensions are available here.
+
+### io
+ 
+#### overview
+
+This very small component wraps the HighFive header-only HDF5 library. Its only current use is writing the initial condition/solution vector to disk. To enable io, users must 1) build ASGarD with `ASGARD_IO_HIGHFIVE` defined, and 2) select a wavelet and/or realspace write frequency at runtime (see `./asgard –help`).
+
+#### primary classes/functions
+
+* `initialize_output_file` function
+
+Initializes an HDF5 dataspace and writes the initial condition to disk.
+
+* `update_output_file` function
+
+Writes the solution vector to disk.
+
+#### notes for improvement
+
+Implemented before component namespaces – functions should exist within an `io` namespace.
+
+Physicists may require additional output information beyond the solution vector, e.g. the adapted grid for a given timestep. This component could be extended to write more information.
+
+Additionally, not designed to work in the distributed case. In this case, every local rank will write over its fellow local rank filenames. There is also no provision for writing the final solution gathered from all ranks.
+
+
