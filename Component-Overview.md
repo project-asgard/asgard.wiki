@@ -220,3 +220,20 @@ Translate between a {level, cell} coordinate and a unique id for that coordinate
 
 This is one of the clearer components. One potential improvement is in the relationship between the `elements::table` and `adapt::distributed_grid`. The `distributed_grid` contains an element table member. This makes sense because the `distributed_grid` must add/remove elements from the table during adaptivity. However, the table can be retrieved with a simple getter. It would be better to provide a more limited interface.
 
+### fast_math
+ 
+#### overview
+
+This simple component primarily exists as a layer over `lib_dispatch` within the `fm` namespace. The main functions in this component accept vector/matrix class (see `tensors` component) arguments and invoke `lib_dispatch` to perform BLAS operations. The tensor class also has member functions that invoke BLAS (e.g., fk::matrix * fk::vector operator invokes `gemv`), but the `fast_math` API allows the user additional flexibility. For example, the `fm::gemm` function allows the user to specify a view or owning tensor argument `C` (the result), whereas the member functions will always allocate a new object for C (constraint of return dynamics).
+
+Some utility math functions may also be placed here, when they do not correspond directly to MATLAB functionality – otherwise, those functions are placed in `matlab_utilities`.
+
+#### primary classes/functions
+
+* BLAS-like functions (`scal`/`gemv`/`gemm`/`nrm2`/`copy`/`axpy`/etc.)
+
+Perform BLAS operations on tensors.
+
+#### notes for improvement
+
+Could be extended as needed with more functionality – not all BLAS/ common BLAS extensions are available here.
