@@ -272,7 +272,33 @@ Kronmults are not actually performed by this component - `kronmult_cuda` handles
 
 #### primary classes/functions
 
+* function `execute` (public)
 https://github.com/project-asgard/asgard/blob/d43b3bdaf64db8385d5035f558acad7683ad59cf/src/kronmult.hpp#L19
 
+Given all the objects necessary to represent the problem (`PDE<P>` with coefficient matrices, `elements::table`, state vector `x`, `subgrid` assigned to rank) and workspace constraints, decompose the problem such that it fits within the workspace, and perform `Ax`, returning `y`. Invokes functions to 1) allocate memory (or realloc if the grid is adapted), 2) decompose the problem into smaller parts that fit in memory, 3) build pointer lists for kronmults, and 4) execute kronmults to perform `Ax` using `kronmult_cuda` component functions. Modifications to the underlying “kronmult” library (https://github.com/project-asgard/kronmult) not yet included in ASGarD move the allocation and decomposition tasks into the kronmult library. Using this newer version will require stripping the `kronmult` component of these roles.
+
+* function `decompose`
+https://github.com/project-asgard/asgard/blob/d43b3bdaf64db8385d5035f558acad7683ad59cf/src/kronmult.cpp#L94
+
+Function that breaks a rank’s assigned subgrid into a set of smaller ones such that the problem fits in memory. `execute` function iterates over the returned subgrid set to perform all the necessary work for `Ax`.
+
+* function `execute` (private)
+https://github.com/project-asgard/asgard/blob/d43b3bdaf64db8385d5035f558acad7683ad59cf/src/kronmult.cpp#L276
+
+Invokes the `kronmult_workspace<P>::get_workspace` function to allocate/reallocate workspace memory, and then calls into `kronmult_cuda` functions to execute one partial subgrid’s kronmult. Iteratively invoked by the public `execute` function for each partial subgrid.
+
+* class `kronmult_workspace`
+https://github.com/project-asgard/asgard/blob/d43b3bdaf64db8385d5035f558acad7683ad59cf/src/kronmult.cpp#L145
+
+Allocates/reallocates workspace for kronmult. The workspace is dominated by the size of workspace needed for “intermediate products” during each kronmult. Each kronmult requires computing: `y_i` = (`A_0` kron `A_1` kron … `A_ndims-1`) * `x_i`, but we perform this math as a chain of small matrix-matrix products. Thus, we need space to store the input from the last multiplication, and the output for the current multiplication – 2 workspaces per kronmult. 
+To compute workspace size, note the number of elements in `x_i` and `y_i` is `degree^ndim`, where `degree` is the degree of the Legendre basis polynomials (`-d` argument at command line) and `ndim` is the number of dimensions in the PDE being solved. Each matrix `A_i` in the Kronecker product is square with `degree` rows. So, the size of intermediate products is also `degree^dim`. We need two such workspaces (input/output) for each kronmult, so the total workspace size is `num_kronmults` * `deg^dim`.
+
+Additional space is also required for building the pointer lists that are passed into `kronmult_cuda` to perform the arithmetic. These lists contain pointers to elements’ `A_i` matrices, as well as `x_i` and `y_i` for each element, along with the workspace region for each element.  
+
+Adaptivity may increase/decrease the number of elements in the element grid (and thus, the number of kronmults we need to comptue). This event will trigger reallocation. Reallocation will not occur if the number of elements assigned to a rank stays the same or decreases. Because workspaces are allocated on GPU (slow), we avoid reallocation when possible.
 
 #### notes for improvement
+
+The newest kronmult library handles decomposition and allocation internally; these parts of the `kronmult` component should eventually be stripped out. Performance regression testing should be used to ensure the new allocation scheme is performant relative to the current implementation.
+
+Optimizations could be made to pointer lists, as well. Given that we already have an ordering of elements, we could just use element number and offset from `x` and `y` to compute an elements `x_i`, `y_i`, and workspace position.
