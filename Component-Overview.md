@@ -131,6 +131,8 @@ Generates one partial term coefficient matrix. Invoked from `generate_all_coeffi
 
 A PDE’s coefficients (at least, the time-independent ones) should be constructed when the PDE is built (RAII). There is no great reason this is not already done. Aside from that, matrix coefficient generation and update functions could easily (and probably should) be member functions of the PDE class. This rework could take place when the planned overhaul of the `PDE` class occurs.
 
+Also, we currently only support time-independent coefficients. We should add regeneration of time-dependent coefficients in the time advance loop.
+
 ### distribution
 
 #### overview
@@ -386,3 +388,39 @@ This statically initialized struct prepares the CUBLAS library when ASGarD is bu
 We will likely need additional BLAS functions - these can be added easily by supplying more wrapper functions with tests.
 
 Supporting non-NVIDIA devices will require modifying both the `device_handler` and adding additional arguments/paths to wrappers.
+
+### matlab_utilities
+ 
+#### overview
+
+The project's mathematicians and physicists develop the methods/mathematical techniques for ASGarD in a separate MATLAB implementation: https://github.com/project-asgard/DG-SparseGrid. New features are generally added to ASGarD after math/physics professionals first implement a MATLAB "template". Then, test data (inputs/outputs) are generated from the MATLAB implementation and stored in `[ASGarD root]/testing/generated-inputs/[component-name]`. Finally, a C++ version of the feature is implemented based on the MATLAB "template", with modifications made for performance and design consistency, and tests are added to ensure the C++ feature faithfully replicates the functionality of the MATLAB template. 
+
+Because of this MATLAB-to-C++ development process, it is helpful to implement some MATLAB built-ins in C++. These functions are placed in the `matlab_utilities` component. Note that given the differences between MATLAB and C++, the C++ functions may not exactly match the MATLAB API. Additionally, testing against MATLAB requires functions to read MATLAB-written vectors/matrices from disk, and these functions are also housed in this component.
+
+This component is primarily used in the routines that initially set up the problem before enterign the loop that advances time in the code.
+
+#### primary classes/functions
+
+* `read_[scalar/vector/matrix]_from_txt_file` https://github.com/project-asgard/asgard/blob/d43b3bdaf64db8385d5035f558acad7683ad59cf/src/matlab_utilities.hpp#L123
+
+These functions are designed to read data written by functions in the MATLAB repository (specifically, the `write_octave_like_output` function) for testing.
+
+* `find` function https://github.com/project-asgard/asgard/blob/d43b3bdaf64db8385d5035f558acad7683ad59cf/src/matlab_utilities.hpp#L79
+
+Returns the indices in an `fk::vector`/`fk::matrix` for which the supplied predicate returns true.
+
+* `eye` funcion https://github.com/project-asgard/asgard/blob/d43b3bdaf64db8385d5035f558acad7683ad59cf/src/matlab_utilities.hpp#L61
+
+Return an identity matrix with the given size.
+
+* `linspace` function https://github.com/project-asgard/asgard/blob/d43b3bdaf64db8385d5035f558acad7683ad59cf/src/matlab_utilities.hpp#L56
+
+Returns a vector with N linearly-spaced elements between the provided start and end values.
+
+* `polyval` function https://github.com/project-asgard/asgard/blob/d43b3bdaf64db8385d5035f558acad7683ad59cf/src/matlab_utilities.hpp#L64
+
+Evaluate a polynomial. Specifically, yields `y = p(0)*x^n + p(1)*x^(n-1) + ... + p(n-1)*x + p(n)`, where `p` is a vector of length `n` whose elements are the coefficients of the polynomial in descending power order. `x` can also be vector-valued; in this case, a vector `y` is returned the the polynomial evaluated for each element in `x`.
+
+#### notes for improvement
+
+This is an older component implemented before the component-namespace policy. These functions should be placed in one namespace.
