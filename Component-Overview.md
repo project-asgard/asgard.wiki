@@ -367,7 +367,7 @@ Finally, we could “hipify” these kernels. Along with a “hipified” kronmu
  
 #### overview
 
-This simple component provides templated precision/device execution wrappers for BLAS functions, which are primarily consumed by the `tensor` and `fast_math` components. Wrapper signatures mimic the BLAS API, with the precision identifier (e.g. s or d) dropped. Currently, we do not support complex types, as there is not yet any complex arithmetic in ASGarD. The component does not provide a complete BLAS; functions are added as needed by 1) adding an `extern "C"`-qualified declaration for the BLAS functions to add and 2) adding a wrapper templated on precision than invokes BLAS/CUBLAS functions. 
+This simple component provides templated precision/device execution wrappers for BLAS functions, which are primarily invoked by the `tensor` and `fast_math` components. Wrapper signatures mimic the BLAS API, with the precision identifier (e.g. s or d) dropped. Currently, we do not support complex types, as there is not yet any complex arithmetic in ASGarD. The component does not provide a complete BLAS; functions are added as needed by 1) adding an `extern "C"`-qualified declaration for the BLAS functions to add and 2) adding a wrapper templated on precision than invokes BLAS/CUBLAS functions. 
 
 Supporting non-NVIDIA devices will require extension to this component (as well as `kronmult_cuda` and `tensors`). 
 
