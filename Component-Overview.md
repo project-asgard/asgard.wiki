@@ -363,3 +363,26 @@ Despite being added after our component namespace policy was implemented, this c
 
 Finally, we could “hipify” these kernels. Along with a “hipified” kronmult library and some other minor changes (e.g., warp/thread block sizing), we could then run ASGarD (explicit stepping) on AMD GPUs. In this case, we could generalize the component name to `kronmult_device` or similar.
 
+### lib_dispatch
+ 
+#### overview
+
+This simple component provides templated precision/device execution wrappers for BLAS functions. Wrapper signatures mimic the BLAS API, with the precision identifier (e.g. s or d) dropped. Currently, we do not support complex types, as there is not yet any complex arithmetic in ASGarD. The component does not provide a complete BLAS; functions are added as needed by 1) adding an `extern "C"`-qualified declaration for the BLAS functions to add and 2) adding a wrapper templated on precision than invokes BLAS/CUBLAS functions. 
+
+Supporting non-NVIDIA devices will require extension to this component (as well as `kronmult_cuda` and `tensors`). 
+
+#### primary classes/functions
+
+* `gemm`/`gemv`/etc. wrapper functios, e.g.: https://github.com/project-asgard/asgard/blob/d43b3bdaf64db8385d5035f558acad7683ad59cf/src/lib_dispatch.hpp#L135
+
+Invokes BLAS/CUBLAS routines with correct precision.
+
+* struct `device_handler` https://github.com/project-asgard/asgard/blob/d43b3bdaf64db8385d5035f558acad7683ad59cf/src/lib_dispatch.cpp#L33
+
+This statically initialized struct prepares the CUBLAS library when ASGarD is built for GPU execution (`ASGARD_USE_CUDA`).
+
+#### notes for improvement
+
+We will likely need additional BLAS functions - these can be added easily by supplying more wrapper functions with tests.
+
+Supporting non-NVIDIA devices will require modifying both the `device_handler` and adding additional arguments/paths to wrappers.
