@@ -442,3 +442,23 @@ Given a `PDE_opts` (defined in `program_options` component) argument, construct 
 The `PDE<P>` class is overly complex, and adding a specific PDE to the code requires lots of steps: creating a class derived from `PDE<P>`, adding an enum value (`PDE_opts`) in `program_options`, adding a switch in the factory method in this component, and adding tests in many separate test files (`boundary_conditions`, `pde`, `time_advance`, `coefficients`...). After overhauling the way PDEs are specified, this constructor may need modification.
 
 This component is also not isolated within its own namespace, as the newer components are.
+
+### permutations
+ 
+#### overview
+
+This component provides the level component of the level and cell coordinates for all elements that will be included in the initial element grid ("active" elements). Each element in the grid must have `ndims*2` coordinates - a level and cell coordinate for each dimension (see `elements` component). The `elements::table` constructor uses `permutations` functions to generate a list of level coordinate sets to be included in the grid. Each set of coordinates in the list will add multiple elements to the grid - the `elements` component determines all valid cell coordinates (see `elements::table::get_cell_index_set`) for each level coordinate set. 
+
+#### primary classes/functions
+
+* `get_max_multi` function https://github.com/project-asgard/asgard/blob/d43b3bdaf64db8385d5035f558acad7683ad59cf/src/permutations.hpp#L46
+
+Build all valid level coordinate sets (full grid).
+
+* `get_lequal_multi` function https://github.com/project-asgard/asgard/blob/d43b3bdaf64db8385d5035f558acad7683ad59cf/src/permutations.hpp#L39
+
+Use a sparsity rule to filter valid level coordinates (sparse grid). The currently implemented rule excludes level coordinate sets where the sum of level coordinates exceeds the maximum initial level (`-l` argument to ASGarD) across dimensions.
+
+#### notes for improvement
+
+This component serves its limited role well. It is an almost direct port of code in the MATLAB implemenetation.
