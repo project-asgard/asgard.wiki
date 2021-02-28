@@ -425,11 +425,11 @@ Evaluate a polynomial. Specifically, yields `y = p(0)*x^n + p(1)*x^(n-1) + ... +
 
 This is an older component implemented before the component-namespace policy. These functions should be placed in one namespace.
 
-### PDE
+### pde
  
 #### overview
 
-`PDE<P>` class is one of the foundational abstractions in the code, representing the problem we seek to solve with ASGarD. `PDE<P>` is defined in `pde/pde_base.hpp`; this component merely provides a factory routine to instantiate a `PDE<P>` given an enum type argument.
+The `PDE<P>` class is one of the foundational abstractions in the code, representing the problem we seek to solve with ASGarD. `PDE<P>` is defined in `pde/pde_base.hpp`; this component merely provides a factory routine to instantiate a `PDE<P>` given an enum type argument.
 
 #### primary classes/functions
 
