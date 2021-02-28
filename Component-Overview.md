@@ -424,3 +424,21 @@ Evaluate a polynomial. Specifically, yields `y = p(0)*x^n + p(1)*x^(n-1) + ... +
 #### notes for improvement
 
 This is an older component implemented before the component-namespace policy. These functions should be placed in one namespace.
+
+### PDE
+ 
+#### overview
+
+`PDE<P>` class is one of the foundational abstractions in the code, representing the problem we seek to solve with ASGarD. `PDE<P>` is defined in `pde/pde_base.hpp`; this component merely provides a factory routine to instantiate a `PDE<P>` given an enum type argument.
+
+#### primary classes/functions
+
+* `make_PDE` function https://github.com/project-asgard/asgard/blob/d43b3bdaf64db8385d5035f558acad7683ad59cf/src/pde.hpp#L45
+
+Given a `PDE_opts` (defined in `program_options` component) argument, construct and return a `PDE<P>` (defined in `pde/pde_base.hpp`). Because each specific PDE solved by ASGarD is modeled by a class derived from the base `PDE<P>` class, the factory returns a `unique_ptr<PDE<P>>` (see https://github.com/isocpp/CppCoreGuidelines/blob/master/CppCoreGuidelines.md#Rc-factory).
+
+#### notes for improvement
+
+The `PDE<P>` class is overly complex, and adding a specific PDE to the code requires lots of steps: creating a class derived from `PDE<P>`, adding an enum value (`PDE_opts`) in `program_options`, adding a switch in the factory method in this component, and adding tests in many separate test files (`boundary_conditions`, `pde`, `time_advance`, `coefficients`...). After overhauling the way PDEs are specified, this constructor may need modification.
+
+This component is also not isolated within its own namespace, as the newer components are.
