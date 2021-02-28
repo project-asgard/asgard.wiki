@@ -461,4 +461,4 @@ Use a sparsity rule to filter valid level coordinates (sparse grid). The current
 
 #### notes for improvement
 
-This component serves its limited role well. It is an almost direct port of code in the MATLAB implemenetation.
+This component serves its limited role well. It is an almost direct port of code in the MATLAB implementation.
