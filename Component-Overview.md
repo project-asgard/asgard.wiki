@@ -508,3 +508,21 @@ Computes the Legendre-Gauss nodes (roots on x) and weights on an interval [`lowe
 The standard library may contain overlapping functionality; we may be able to substitute some of these functions to reduce our maintainence/testing burden (https://en.cppreference.com/w/cpp/numeric/special_functions/legendre).
 
 These functions should be placed within a `quadrature` namespace.
+
+### solver
+
+#### overview
+
+Implicit timestepping methods in ASGarD are driven by a direct dense solve `y = I - dt*A \ x` where `A` is the system matrix and `x` is the current state vector (see `time_advance`). Currently, we explicitly form `A` for this purpose when implicit timestepping is chosen by the user (`-i` argument to ASGarD). However, we have not yet implemented a distributed direct solve, so implicit timestepping is limited to a single node. Also, the math professionals on the project are exploring other techniques for this solve requirement, including iterative methods like GMRES. The `solver` component represents our (limited) exploration of iterative methods in the C++ code - a single, simple GMRES function that locally performs GMRES for an explicitly formed `A`. However, since `A` is very large and we already have a technique for distributed `A*x` without forming `A` in the `kronmult` code, we could eventually implement distributed, matrix-free GMRES atop `kronmult`. 
+
+The solve technique used in implicit stepping can be selected with the `-s` argument to ASGarD. See `./asgard --help`.
+
+#### primary classes/functions
+
+* function `simple_gmres` https://github.com/project-asgard/asgard/blob/d43b3bdaf64db8385d5035f558acad7683ad59cf/src/solver.hpp#L8
+
+Given system matrix `A`, state vector `x`, initial guess `b`, and some tolerance, approximate the solution to `x = A\b` with residual less than `abs(tolerance)`. A preconditioner `M` can optionally be provided. 
+
+#### notes for improvement
+
+This is a simple first step toward iterative methods in ASGarD. As noted in the overview, we could eventually implement a distributed GMRES driver here that calls into the `kronmult` code for `A*x`. 
