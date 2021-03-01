@@ -1,4 +1,4 @@
-# Component Overview/Notes (as of v0.4.1)
+# Component Overview/Notes (as of release v0.4.0)
 
 These notes are meant to provide a brief summary of ASGarD’s major code components. The goal in writing these is to document the code, but also to provide a place where math/physics professionals can add their insight to improve the team’s overall understanding of how the code works. So, this is not a closed writeup – please use your expertise to add detail and fix misconceptions.
 
