@@ -462,3 +462,25 @@ Use a sparsity rule to filter valid level coordinates (sparse grid). The current
 #### notes for improvement
 
 This component serves its limited role well. It is an almost direct port of code in the MATLAB implementation.
+
+### program_options
+
+#### overview
+
+This component exists to parse command line input, and to store runtime options that are not PDE-related (those options are stored in the `PDE<P>` class). A list of command line options can be printed to the console using `./asgard --help`. PDEs (specific problems) that can be solved by ASGarD can be listed using `./asgard --available-pdes`.
+
+#### primary classes/functions
+
+* `parser` class https://github.com/project-asgard/asgard/blob/d43b3bdaf64db8385d5035f558acad7683ad59cf/src/program_options.hpp#L123
+
+This class accepts command line input via its constructor, which parses arguments using the Clara header-only library. Getter functions are provided for retrieving user values. The `is_valid` function returns true when user-provided values fall within acceptable ranges.
+
+* `options` class https://github.com/project-asgard/asgard/blob/d43b3bdaf64db8385d5035f558acad7683ad59cf/src/program_options.hpp#L281
+
+The `parser` is used to construct both the `PDE<P>` object that represents the problem being solved, and the `options` object that stores other user arguments. The `options` object contains 1) `public const` member variables where user-provided arguments are stored and 2) simple helpers that return whether or not ASGarD should write wavelet or realspace outputs at a given timestep.
+
+#### notes for improvement
+
+The `parser` object communicates when user-provided values fall outside acceptable ranges (e.g. negative number of hierarchical basis levels) by returning false from the `is_valid` function. There may be a better way to communicate when user-provided values are invalid, but any solution should facilitate unit testing (e.g. cannot simply call `exit`). The unit testing framework used by ASGarD (Catch) may provide functions that expect exceptions to be thrown for testing, but we have avoided all exceptions in general.
+
+The Clara library is no longer maintained. There may be a maintained fork; we have not searched for one yet.
