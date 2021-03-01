@@ -526,3 +526,32 @@ Given system matrix `A`, state vector `x`, initial guess `b`, and some tolerance
 #### notes for improvement
 
 This is a simple first step toward iterative methods in ASGarD. As noted in the overview, we could eventually implement a distributed GMRES driver here that calls into the `kronmult` code for `A*x`. 
+
+### tensors
+
+#### overview
+
+The `tensors` component houses the `fk::matrix` and `fk::vector` classes in the code with support for linear algebra operations through both member functions/operators and the `fast_math` component.
+
+Both `fk::vector` and `fk::matrix` can represent owning references or non-owning views, as well as CPU or GPU-resident data (see View Semantics: https://github.com/project-asgard/asgard/wiki/view-semantics). In addition to a template parameter describing a tensor's floating point precision, non-type template parameters and SFINAE are used to restrict the API and signal to other components when operations should take place on CPU or GPU. A tensors' "memory type" template parameter indicates whether it is owning or non-owning, and its "resource type" parameter indicates whether it is backed by CPU or GPU memory. For instance, the `const_view` memory type indicates a non-owning, read-only view of an underlying owning tensor, and the `resize` member function is disabled by SFINAE for this type. Many member functions that require direct random access are disabled for `device` resource type tensors (those on GPU), but not `host` tensors.
+
+#### primary classes/functions
+
+* `vector` class https://github.com/project-asgard/asgard/blob/d43b3bdaf64db8385d5035f558acad7683ad59cf/src/tensors.hpp#L97
+
+This extensive class represents a linear algebra vector. No distinction is made between row and column vectors. Because vectors represent a region of contiguous memory, both `vector` and `matrix` views can be constructed from `vector` owners. So, `vector`s are a means of pre-allocating some amount of flexible linear algebra memory. Member functions include various constructors for direct/copy/move construction of owners and views on CPU or GPU, as well as precision conversion/truncation "copy constructors" that translate between vectors of differing floating point precision. `transfer_from` and `clone_onto_[host/device]` functions provide a means of transferring vectors to/from GPU. Math operators, including `+` and `*` are defined to simplify arithmetic operations; note that `fast_math` provides a more flexible API for these operations. Finally, utility fuctions, including `print`, are useful for debugging.  
+
+* `matrix` class https://github.com/project-asgard/asgard/blob/d43b3bdaf64db8385d5035f558acad7683ad59cf/src/tensors.hpp#L349
+
+Like `vector`, the `matrix` class contains constructors/destructor, precision conversion routines, arithmetic operations, and utility routines (including `print`). 
+
+
+* functions for handling device memory https://github.com/project-asgard/asgard/blob/d43b3bdaf64db8385d5035f558acad7683ad59cf/src/tensors.hpp#L640
+
+These functions use conditional compilation to allocate and manage `device` tensors on GPU when ASGarD is built for GPU execution (`ASGARD_USE_CUDA`), with fallback to CPU otherwise. 
+
+#### notes for improvement
+
+The tensors component uses the `fk` (fully kinetic) namespace primarily to disambiguate our vector class from `std::vector`. Originally, "fully kinetic" was part of the code's working name. Because of the ubibquity of linear algebra in the code, replacing `fk` with the component name `tensors` might be unnecessarily verbose, but a more descriptive namespace might be more appropriate.
+
+The complexity in this component makes modification (or even understanding its API) difficult, and the unit tests are extensive. However, simplifying tensors may require splitting their responsibilities between separate objects; `tensors` currently includes both owning and non-owning references to matrices and vectors located on CPU or GPU, with SFINAE used to restrict the API as approriate. Using concepts rather than SFINAE for this purpose could also enhance readability. 
