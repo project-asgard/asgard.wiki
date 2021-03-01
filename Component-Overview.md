@@ -583,3 +583,23 @@ Advance time with the Backward Euler technique driven by `(I-dt*A)\x`. Currently
 Significant time investment has been made to optimize explicit time advance, which can be run in the distributed setting as well as locally.
 
 Much less work has been done for implicit time advance. We would like to explore additional approaches for distributing the implicit advance (see `solver` component).
+
+### tools
+
+#### overview
+
+This component is meant to house auxiliary development code. Currently, this includes a simple timer for measuring performance, and a layer over the `assert` macro to avoid unused variable warnings when asserts are disabled (i.e., `CMAKE_BUILD_TYPE=Release`).
+
+#### primary classes/functions
+
+* `simple_timer` class https://github.com/project-asgard/asgard/blob/d43b3bdaf64db8385d5035f558acad7683ad59cf/src/tools.hpp#L23
+
+`start` and `stop` routines can wrap execution of a certain function invocation/code block with timer start/stop to measure performance. An identifier string argument is used to pair `start`s with `stop`s. The `report` function then generates a table that shows, for each identifier, avg/med/high/low timings. `report` is currently invoked at the end of `main`. 
+
+* `expect` macro https://github.com/project-asgard/asgard/blob/d43b3bdaf64db8385d5035f558acad7683ad59cf/src/tools.hpp#L16
+
+Execute a no-op (void cast) on the provided value when asserts disabled to prevent unused variable warnings, as variables are sometimes set up only for asserts. Translates to `assert` otherwise.
+
+#### notes for improvement
+
+ASGarD has built in profiling options (see https://github.com/project-asgard/asgard/wiki/profiling). The `simple_timer` complements these options with a low cost, high-level summary of code performance. Built-in profiling and the `simple_timer` report could be used as building blocks in automated performance regresion testing.
