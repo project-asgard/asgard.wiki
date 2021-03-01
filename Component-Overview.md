@@ -555,3 +555,31 @@ These functions use conditional compilation to allocate and manage `device` tens
 The tensors component uses the `fk` (fully kinetic) namespace primarily to disambiguate our vector class from `std::vector`. Originally, "fully kinetic" was part of the code's working name. Because of the ubibquity of linear algebra in the code, replacing `fk` with the component name `tensors` might be unnecessarily verbose, but a more descriptive namespace might be more appropriate.
 
 The complexity in this component makes modification (or even understanding its API) difficult, and the unit tests are extensive. However, simplifying tensors may require splitting their responsibilities between separate objects; `tensors` currently includes both owning and non-owning references to matrices and vectors located on CPU or GPU, with SFINAE used to restrict the API as approriate. Using concepts rather than SFINAE for this purpose could also enhance readability. 
+
+### time_advance
+
+#### overview
+
+Given the current problem state, this component solves for the `t+1` state vector. Explicit time advance is performed using a third-order Runge Kutta method (`explicit_advance`). The backward Euler technique is used for implicit stepping (`implicit_advance`). Other time stepping methods could be used, and many are implemeneted in the MATLAB version of the code. 
+
+Because problems must be completely set up for `time_advance` functions, and these functions generate essentially the final answer (in wavelet space) for the code, `time_advance` unit tests function similarly to integration testing, in that they exercise nearly all of the code. Ensuring ASGarD `time_advance` output matches MATLAB output in tests increases our confidence in the end-to-end correctness of ASGarD.
+
+#### primary classes/functions
+
+* `adaptive_advance` function https://github.com/project-asgard/asgard/blob/d43b3bdaf64db8385d5035f558acad7683ad59cf/src/time_advance.hpp#L20
+
+This is the driver routine for advancing time in the code. `explicit_` or `implicit_advance` are invoked from this function. ASGarD is capable of adapting the grid of active elements (see `elements` and `adapt` components). When adaptivity is enabled (`--do_adapt`), this function first coarsens the grid (removes elements with low-magnitude coefficients), then takes probing "fake" timesteps to determine where refinement (adding child elements for high-magnitude element coefficients) is needed.  
+
+* `explicit_advance` function https://github.com/project-asgard/asgard/blob/d43b3bdaf64db8385d5035f558acad7683ad59cf/src/time_advance.hpp#L32
+
+Advance time with a third order Runge Kutta method driven by `A*x`, where `A` is the tensor-encoded system matrix and `x` is the current state vector (see `kronmult`).
+
+* `implicit_advance` function https://github.com/project-asgard/asgard/blob/d43b3bdaf64db8385d5035f558acad7683ad59cf/src/time_advance.hpp#L42
+
+Advance time with the Backward Euler technique driven by `(I-dt*A)\x`. Currently, ASGarD supports a local direct dense solve and a local GMRES solve. 
+
+#### notes for improvement
+
+Significant time investment has been made to optimize explicit time advance, which can be run in the distributed setting as well as locally.
+
+Much less work has been done for implicit time advance. We would like to explore additional approaches for distributing the implicit advance (see `solver` component).
