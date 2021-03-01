@@ -484,3 +484,27 @@ The `parser` is used to construct both the `PDE<P>` object that represents the p
 The `parser` object communicates when user-provided values fall outside acceptable ranges (e.g. negative number of hierarchical basis levels) by returning false from the `is_valid` function. There may be a better way to communicate when user-provided values are invalid, but any solution should facilitate unit testing (e.g. cannot simply call `exit`). The unit testing framework used by ASGarD (Catch) may provide functions that expect exceptions to be thrown for testing, but we have avoided all exceptions in general.
 
 The Clara library is no longer maintained. There may be a maintained fork; we have not searched for one yet.
+
+### quadrature
+
+#### overview
+
+The `coefficients` component requires evaluating Legendre polynomials (or their derivatives) at certain values (math folks please add details!).
+
+#### primary classes/functions
+
+* `legendre` function https://github.com/project-asgard/asgard/blob/d43b3bdaf64db8385d5035f558acad7683ad59cf/src/quadrature.hpp#L15
+
+Evaluate `degree` many Legendre functions and their derivatives for the input domain. The function returns a `std::array` of `fk::matrices`. Element zero has a row for each value in the input domain; each of the `degree` many columns represents a Legendre polynomial evaluated at that value. Element one is structured similarly, except that the first derivative of each polynomial is evaluated.
+
+* `legendre_weights` function https://github.com/project-asgard/asgard/blob/d43b3bdaf64db8385d5035f558acad7683ad59cf/src/quadrature.hpp#L26
+
+(Taken from MATLAB. I have no idea. Math folks help!)
+
+Computes the Legendre-Gauss nodes (roots on x) and weights on an interval [`lower_bound`, `upper_bound`] for Legendre polynomial of degree `num_points`. These are later used for computing definite integrals using Legendre-Gauss Quadrature.
+
+#### notes for improvement
+
+The standard library may contain overlapping functionality; we may be able to substitute some of these functions to reduce our maintainence/testing burden (https://en.cppreference.com/w/cpp/numeric/special_functions/legendre).
+
+These functions should be placed within a `quadrature` namespace.
