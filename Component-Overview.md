@@ -443,6 +443,34 @@ The `PDE<P>` class is overly complex, and adding a specific PDE to the code requ
 
 This component is also not isolated within its own namespace, as the newer components are.
 
+### pde_base (in `pde/` directory)
+
+#### overview
+
+The `PDE<P>` class defined in this component represents the interface for the problem ASGarD will solve. Derived classes (also found in the `pde/` directory) model specific problems. 
+
+A PDE with `ndims` dimensions is primarily composed of:
+
+* `ndims` many `dimension` objects, each of which defines the number of hierarchical basis levels and domain for one dimension.
+
+* An arbitrary number of functions to define source vectors. These are added to the solution vector when time is advanced.
+
+* One or more `term_set` objects. Each `term_set` must define dimension-many single dimensional `term`s, each with its own coeffcient matrix (see `coefficients`, `kronmult`).
+
+* Each `term` has one or more `partial_term` objects. These partial terms each define a coefficient matrix. Each `term`'s coefficient matrix is formed by multiplying together its `partial_term` coefficient matrices.
+
+#### primary classes/functions
+
+* `PDE<P>` class. 
+
+This class is the interface for problems solved with ASGarD. `dimension`, `term`, and other objects defined in this component are building blocks for `PDE<P>`. The constructor is invoked once during problem setup; its arguments are passed from values statically defined in the specific (derived) PDE in the `pde/` directory requested by the user (`-p` argument). The single dimensional coefficient matrices that together conceptually represent the system matrix `A` are stored in this class, and can be retrieved with the `get_coeffcients` function. 
+
+#### notes for improvement
+
+Of all the components in ASGarD, this one needs the most work. Ideally, we would like to specify PDEs in a more natural way, as (potentially non-expert) users will need to perform this task to solve custom problems. A DSL for representing PDEs could be one approach; this could be especially useful if DSL files could be read by both MATLAB and C++, since the process of porting PDEs between languages is fraught with opportunities to make mistakes. 
+
+The primary challenge in "fixing" the way PDEs are represented in ASGarD is specifying, storing, and passing around functions. Statically defining function sets, as we do now, works. But, this is far from the cleanest/most efficient way to add problems to the code.  
+
 ### permutations
  
 #### overview
