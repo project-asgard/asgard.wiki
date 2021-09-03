@@ -26,6 +26,7 @@ where options are:
                                             wavelet space output
   -r, --real_freq                           Frequency in steps for writing
   <realspace_output_freq>                   realspace output
+
 ```
 
 Greater detail of these options is given below.
