@@ -9,23 +9,37 @@ usage:
 
 where options are:
   -?, -h, --help                            display usage information
-  -c, --cfl <cfl>                           the Courant-Friedrichs-Lewy (CFL)
+  -a, --available_pdes                      Print available pdes (for -p
+                                            argument) and exit
+  -c, --cfl <positive float>                The Courant-Friedrichs-Lewy (CFL)
                                             condition
-  -d, --degree <degree>                     Terms in legendre basis
+  -t, --dt <positive float>                 Size of time steps
+  -d, --degree <positive integer>           Terms in legendre basis
                                             polynomials
   -f, --full_grid                           Use full grid (vs. sparse grid)
   -i, --implicit                            Use implicit time advance (vs.
                                             explicit)
-  -l, --level <level>                       Hierarchical levels (resolution)
-  -n, --num_steps <time steps>              Number of iterations
-  -p, --pde <selected_pde>                  PDE to solve; see options.hpp for
-                                            list
-  -s, --solve_poisson                       Do poisson solve for electric
+  -s, --solver <direct|gmres>               Solver to use for implicit
+                                            advance
+  -l, --levels <e.g. for 2d PDE: "3 2">     Stating hierarchical levels
+                                            (resolution)
+  -m, --max_level <integer >= all           Maximum hierarchical levels
+  starting levels>                          (resolution) for adaptivity
+  -n, --num_steps <positive integer>        Number of iterations
+  -p, --pde <e.g. continuity2>              PDE to solve; use -a option to
+                                            print list of choices
+  -e, --electric_solve                      Do poisson solve for electric
                                             field
-  -w, --write_freq <write_frequency>        Frequency in steps for writing
+  -w, --wave_freq <0-num_time_steps>        Frequency in steps for writing
                                             wavelet space output
-  -r, --real_freq                           Frequency in steps for writing
-  <realspace_output_freq>                   realspace output
+  -r, --real_freq <0-num_time_steps>        Frequency in steps for writing
+                                            realspace output
+  --adapt                                   Enable/disable adaptivity
+  --thresh < 0>threshold<1 >                Relative threshold for adaptivity
+  --matlab_name <session name>              Name of a shared MATLAB session
+                                            to connect to
+  --plot_freq <0-num_time_steps>            Frequency in steps for displaying
+                                            plots
 
 ```
 
