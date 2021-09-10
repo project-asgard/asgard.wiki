@@ -27,3 +27,12 @@ So, as a general rule, if the values come from an independent formula (e.g.
 matrix multiplication), having the golden data hard-coded into the unit test is
 acceptable. Otherwise, we need an independent record (e.g. a runnable `.m`
 matlab/octave file) of how the golden values were generated.
+
+What are we currently testing?
+------------------------------
+
+* `time_advance-tests`
+Adaptivity and time advance general methods are tested.
+The goal is to check first that for certain test cases, the result are the same as the golden ones.
+Second, that for these same cases, the simulated solution is not too far away from the analytical one.
+Except for the `fokkerplanck_2d` for which we do not have an analytical solution.
