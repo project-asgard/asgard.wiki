@@ -27,6 +27,18 @@ ctest
 ./asgard
 ```
 
+## Build with Optional ScaLAPACK dependency
+```
+git clone https://github.com/project-asgard/asgard.git
+cd asgard
+mkdir build
+cd build
+cmake -DASGARD_USE_MPI=ON -DASGARD_USE_SCALAPACK=ON ../
+make
+ctest
+./asgard
+```
+
 ## Fusiont5 Development Machine (ORNL)
 
 ### prepare environment:
