@@ -1,7 +1,11 @@
 * Diffusion
 https://en.wikipedia.org/wiki/Diffusion_equation
+https://github.com/project-asgard/asgard/blob/develop/src/pde/pde_diffusion1.hpp
 
-
+Example PDE using the 1D Diffusion Equation. This example PDE is
+time dependent (although not all the terms are time dependent). This
+implies the need for an initial condition.
+PDE: df/dt = d^2 f/dx^2
 
 * Continuity
 https://en.wikipedia.org/wiki/Continuity_equation
@@ -46,6 +50,3 @@ hydrodynamics; it can be charge density (a scalar) in the case of
 electrodynamics; and it can even be the electromagnetic energy density (a
 scalar) that is stored in electric and magnetic fields, as in the case of
 electromagnetism (see Poynting's Theorem).
-
-Fokker-planck
-https://en.wikipedia.org/wiki/Fokker%E2%80%93Planck_equation
