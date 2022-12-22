@@ -1,14 +1,42 @@
+**Build ASGarD with `-DASGARD_USE_MATLAB=ON` or no output will be displayed!**
+
 * Diffusion
-https://en.wikipedia.org/wiki/Diffusion_equation
 https://github.com/project-asgard/asgard/blob/develop/src/pde/pde_diffusion1.hpp
 
-Example PDE using the 1D Diffusion Equation. This example PDE is
-time dependent (although not all the terms are time dependent). This
-implies the need for an initial condition.
+Example PDE using the 1D Diffusion Equation. This example PDE is time dependent 
+(although not all the terms are time dependent). This implies the need for
+an initial condition.
+
 PDE: df/dt = d^2 f/dx^2
+Analytic solution: cos(pi/2 * x)exp(-pi^2/2 *t)
+
+First, run ASGarD selecting the diffusion_1 PDE and 1 time step.
+```
+./asgard -p diffusion_1 -n 1
+```
+This matches the analytic solution at t=0. f(0,0) = 1 and f(1,0) = 0.
+
+![diffusion_1](https://user-images.githubusercontent.com/5920552/209232228-9d4da480-06bb-4436-8c61-22bc0ebd9a94.svg)
+
+Next, run for 1000 time-steps. After each calculation the figure will be updated.
+```
+./asgard -d diffusion_1 -n 1000
+```
+
+![diffusion_1_1000](https://user-images.githubusercontent.com/5920552/209232231-8a7b2a3e-c4e1-4b86-82aa-febc37211e5f.svg)
+
+The final figure shows f(0,t) decreasing with time, matching the analytic solution.
+
+Lastly, let's increase the precision of this calculation. Increasing the number of legendre basis polynomials (`-d`) and the starting (`-l`) 
+and maximum (`-m`) hierarchical levels (resolution) results in a denser grid.
+
+```
+./asgard -d diffusion_1 -n 1 -d 3 -l 4 -m 4
+```
+
+![diffusion_1_d3_l4](https://user-images.githubusercontent.com/5920552/209232233-fcc89327-0ee5-49d5-b411-71d01353ecb8.svg)
 
 * Continuity
-https://en.wikipedia.org/wiki/Continuity_equation
 https://github.com/project-asgard/asgard/blob/develop/src/pde/pde_continuity1.hpp
 
 The "continuity 1d" PDE
