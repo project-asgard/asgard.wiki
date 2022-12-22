@@ -43,6 +43,7 @@ The "continuity 1d" PDE
 
 1D test case using the Continuity Equation, i.e.,
 df/dt + df/dx = 0
+solution: cos(2*pi*x)*sin(2*pi*t)
 
 Physical intuition behind this equation:
 
@@ -72,9 +73,5 @@ simply displaced to a location x'+dx. In the case of a fluid (e.g. water)
 that's flowing, this means that the amount of mass at some location will
 change over time since the fluid is displaced over the neighboring region.
 
-Note that f can represent various physical quantities and f can be either a
-vector or scalar field. f can be be mass density (a scalar) in the case of
-hydrodynamics; it can be charge density (a scalar) in the case of
-electrodynamics; and it can even be the electromagnetic energy density (a
-scalar) that is stored in electric and magnetic fields, as in the case of
-electromagnetism (see Poynting's Theorem).
+![continuity_1](https://user-images.githubusercontent.com/5920552/209234308-0548d08b-4d5c-4b28-afff-60020038e41f.svg)
+![continuity_1_d6,_l6](https://user-images.githubusercontent.com/5920552/209234309-d7f8a14c-cb3b-4fd2-9517-3d1006c83162.svg)
