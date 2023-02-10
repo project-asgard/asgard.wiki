@@ -7,34 +7,41 @@ Example PDE using the 1D Diffusion Equation. This example PDE is time dependent
 (although not all the terms are time dependent). This implies the need for
 an initial condition.
 
-PDE: df/dt = d^2 f/dx^2
-Analytic solution: cos(pi/2 * x)exp(-pi^2/2 *t)
+PDE: $\frac{df}{dt} = \frac{d^2 f}{dx^2}$
+Analytic solution: $cos(\frac{\pi \cdot x}{2}) \exp(-\frac{\pi^2 \cdot t}{2})$
 
 First, run ASGarD selecting the diffusion_1 PDE and 1 time step.
 ```
 ./asgard -p diffusion_1 -n 1
 ```
-This matches the analytic solution at t=0. f(0,0) = 1 and f(1,0) = 0.
+This matches the analytic solution at t=0. $f(0,0) = 1$ and $f(1,0) = 0$.
 
 ![diffusion_1](https://user-images.githubusercontent.com/5920552/209232228-9d4da480-06bb-4436-8c61-22bc0ebd9a94.svg)
 
 Next, run for 1000 time-steps. After each calculation the figure will be updated.
 ```
-./asgard -d diffusion_1 -n 1000
+./asgard -p diffusion_1 -n 1000
 ```
 
 ![diffusion_1_1000](https://user-images.githubusercontent.com/5920552/209232231-8a7b2a3e-c4e1-4b86-82aa-febc37211e5f.svg)
 
-The final figure shows f(0,t) decreasing with time, matching the analytic solution.
+The final figure shows $f(0,t)$ decreasing with time, matching the analytic solution.
 
 Lastly, let's increase the precision of this calculation. Increasing the number of legendre basis polynomials (`-d`) and the starting (`-l`) 
 and maximum (`-m`) hierarchical levels (resolution) results in a denser grid.
 
 ```
-./asgard -d diffusion_1 -n 1 -d 3 -l 4 -m 4
+./asgard -p diffusion_1 -n 1 -d 3 -l 4 -m 4
 ```
 
 ![diffusion_1_d3_l4](https://user-images.githubusercontent.com/5920552/209232233-fcc89327-0ee5-49d5-b411-71d01353ecb8.svg)
+
+```
+./asgard -p diffusion_1 -n 1000 -d 3 -l 4 -m 4
+```
+
+![diffusion1_1000](https://user-images.githubusercontent.com/5920552/218175278-6365d8d1-5fb5-4398-a226-f59d71e955be.svg)
+
 
 * Continuity
 https://github.com/project-asgard/asgard/blob/develop/src/pde/pde_continuity1.hpp
@@ -42,8 +49,9 @@ https://github.com/project-asgard/asgard/blob/develop/src/pde/pde_continuity1.hp
 The "continuity 1d" PDE
 
 1D test case using the Continuity Equation, i.e.,
-df/dt + df/dx = 0
-solution: cos(2*pi*x)*sin(2*pi*t)
+$\frac{df}{dt} + \frac{df}{dx} = 0$
+
+solution: $f(x,t) = cos(2*\pi \cdot x) \cdot sin(2 pi \cdot t)$
 
 Physical intuition behind this equation:
 
