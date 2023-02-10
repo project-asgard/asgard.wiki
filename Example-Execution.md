@@ -43,15 +43,25 @@ and maximum (`-m`) hierarchical levels (resolution) results in a denser grid.
 ![diffusion1_1000](https://user-images.githubusercontent.com/5920552/218175278-6365d8d1-5fb5-4398-a226-f59d71e955be.svg)
 
 
-* Continuity
-https://github.com/project-asgard/asgard/blob/develop/src/pde/pde_continuity1.hpp
+* Continuity 2D
+
+$\frac{df}{dt} + v_x \cdot \frac{df}{dx} + v_y \cdot \frac{df}{dy} = 0$
+
+solution: $f(x,y,t) =  2\pi \cdot cos(\pi * x) \cdot cos(2 \pi * y) \cdot sin(2 \cdot t)$
+
+![continuity_2d_min](https://user-images.githubusercontent.com/5920552/218197759-83098292-c569-4101-a13e-5f803220f340.svg)
+![continuity_2d_max](https://user-images.githubusercontent.com/5920552/218197764-5efcdcb1-27ad-442c-bc09-b44031ff0163.svg)
+
+
+
+<!--https://github.com/project-asgard/asgard/blob/develop/src/pde/pde_continuity1.hpp
 
 The "continuity 1d" PDE
 
 1D test case using the Continuity Equation, i.e.,
 $\frac{df}{dt} + \frac{df}{dx} = 0$
 
-solution: $f(x,t) = cos(2*\pi \cdot x) \cdot sin(2 pi \cdot t)$
+solution: $f(x,t) = cos(2 \pi \cdot x) \cdot sin(2 \pi \cdot t)$
 
 Physical intuition behind this equation:
 
@@ -82,4 +92,4 @@ that's flowing, this means that the amount of mass at some location will
 change over time since the fluid is displaced over the neighboring region.
 
 ![continuity_1](https://user-images.githubusercontent.com/5920552/209234308-0548d08b-4d5c-4b28-afff-60020038e41f.svg)
-![continuity_1_d6,_l6](https://user-images.githubusercontent.com/5920552/209234309-d7f8a14c-cb3b-4fd2-9517-3d1006c83162.svg)
+![continuity_1_d6,_l6](https://user-images.githubusercontent.com/5920552/209234309-d7f8a14c-cb3b-4fd2-9517-3d1006c83162.svg) -->
