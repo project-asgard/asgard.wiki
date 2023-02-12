@@ -1,6 +1,6 @@
 **Build ASGarD with `-DASGARD_USE_MATLAB=ON` or no output will be displayed!**
 
-* Diffusion
+* 1D Diffusion equation
 https://github.com/project-asgard/asgard/blob/develop/src/pde/pde_diffusion1.hpp
 
 Example PDE using the 1D Diffusion Equation. This example PDE is time dependent 
@@ -8,7 +8,7 @@ Example PDE using the 1D Diffusion Equation. This example PDE is time dependent
 an initial condition.
 
 PDE: $\frac{df}{dt} = \frac{d^2 f}{dx^2}$
-Analytic solution: $cos(\frac{\pi \cdot x}{2}) \exp(-\frac{\pi^2 \cdot t}{2})$
+Analytic solution: $\cos(\frac{\pi \cdot x}{2}) \exp(-\frac{\pi^2 \cdot t}{2})$
 
 First, run ASGarD selecting the diffusion_1 PDE and 1 time step.
 ```
@@ -43,16 +43,33 @@ and maximum (`-m`) hierarchical levels (resolution) results in a denser grid.
 ![diffusion1_1000](https://user-images.githubusercontent.com/5920552/218175278-6365d8d1-5fb5-4398-a226-f59d71e955be.svg)
 
 
-* Continuity 2D
+* 2D Continuity Equation
+
+Consider the continuity equation in two dimensions
 
 $\frac{df}{dt} + v_x \cdot \frac{df}{dx} + v_y \cdot \frac{df}{dy} = 0$
 
-solution: $f(x,y,t) =  2\pi \cdot cos(\pi * x) \cdot cos(2 \pi * y) \cdot sin(2 \cdot t)$
+with analytic solution
 
+$f(x,y,t) =  2\pi \cdot \cos(\pi * x) \cdot \cos(2 \pi * y) \cdot \sin(2 \cdot t)$
+
+Use the `-p continuity_2` option to select the 2D continuity equation. Let's start with a higher precision calculation. Notice that in 2 dimensions and the starting (`-l`) and maximum (`-m`) hierarchical levels (resolution) take a string containing two values.
+
+First, start with `-n 1` to get the initial values at t=0.
+ 
+```
+./asgard -p continuity_2 -n 1 -d 3 -l "4 4" -m "4 4"
+```
 ![continuity_2d_min](https://user-images.githubusercontent.com/5920552/218197759-83098292-c569-4101-a13e-5f803220f340.svg)
+
+We note that the y-axis is multiplied $\pm10^{-3}$ and therefore is in agreement with of analytic solution of 0.
+
+```
+./asgard -p continuity_2 -n 1 -d 3 -l "4 4" -m "4 4"
+```
+
+
 ![continuity_2d_max](https://user-images.githubusercontent.com/5920552/218197764-5efcdcb1-27ad-442c-bc09-b44031ff0163.svg)
-
-
 
 <!--https://github.com/project-asgard/asgard/blob/develop/src/pde/pde_continuity1.hpp
 
@@ -61,7 +78,7 @@ The "continuity 1d" PDE
 1D test case using the Continuity Equation, i.e.,
 $\frac{df}{dt} + \frac{df}{dx} = 0$
 
-solution: $f(x,t) = cos(2 \pi \cdot x) \cdot sin(2 \pi \cdot t)$
+solution: $f(x,t) = \cos(2 \pi \cdot x) \cdot \sin(2 \pi \cdot t)$
 
 Physical intuition behind this equation:
 
