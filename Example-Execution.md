@@ -51,7 +51,7 @@ $\frac{df}{dt} + v_x \cdot \frac{df}{dx} + v_y \cdot \frac{df}{dy} = 0$
 
 with analytic solution
 
-$f(x,y,t) =  2\pi \cdot \cos(\pi * x) \cdot \cos(2 \pi * y) \cdot \sin(2 \cdot t)$
+$f(x,y,t) =  \cos(\pi * x) \cdot \cos(2 \pi * y) \cdot \sin(2 \cdot t)$
 
 Use the `-p continuity_2` option to select the 2D continuity equation. Let's start with a higher precision calculation. Notice that in 2 dimensions and the starting (`-l`) and maximum (`-m`) hierarchical levels (resolution) take a string containing two values.
 
@@ -64,10 +64,13 @@ First, start with `-n 1` to get the initial values at t=0.
 
 We note that the y-axis is multiplied $\pm10^{-3}$ and therefore is in agreement with of analytic solution of 0.
 
+Next, we run for 627 time steps, which should display the greatest amplitude.
+
 ```
-./asgard -p continuity_2 -n 1 -d 3 -l "4 4" -m "4 4"
+./asgard -p continuity_2 -n 627 -d 3 -l "4 4" -m "4 4"
 ```
 
+The slices are slightly offset from 0. At $x=0$, we see the amplitude matches $cos(2*pi*0.125) = 0.707$
 
 ![continuity_2d_max](https://user-images.githubusercontent.com/5920552/218197764-5efcdcb1-27ad-442c-bc09-b44031ff0163.svg)
 
