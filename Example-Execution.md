@@ -70,7 +70,7 @@ Next, we run for 627 time steps, which should display the greatest amplitude.
 ./asgard -p continuity_2 -n 627 -d 3 -l "4 4" -m "4 4"
 ```
 
-The slices are slightly offset from 0. At $y=0.125$, we see the amplitude matches $cos(2 \cdot \pi \cdot 0.125) = 0.707$ At $x=0.0625$, we see the amplitude matches $cos(\pi \cdot 0.0625) = 0.981$.
+The slices are slightly offset from 0. At $y=0.125$, we see the amplitude matches $\cos(2 \cdot \pi \cdot 0.125) = 0.707$ At $x=0.0625$, we see the amplitude matches $\cos(\pi \cdot 0.0625) = 0.981$.
 
 ![continuity_2d_max](https://user-images.githubusercontent.com/5920552/218197764-5efcdcb1-27ad-442c-bc09-b44031ff0163.svg)
 
