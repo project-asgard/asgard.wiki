@@ -4,7 +4,7 @@
 
 * (see https://github.com/project-asgard/containers)
 
-* create access token/secret from AWS IAM and run `aws configure` to input these credentials.
+* create access token/secret from AWS IAM and run [aws configure](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html) to input these credentials.
 
 * authenticate docker client to ECR, e.g.:
 
