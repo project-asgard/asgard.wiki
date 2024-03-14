@@ -10,18 +10,19 @@ an initial condition.
 PDE: $\frac{df}{dt} = \frac{d^2 f}{dx^2}$
 Analytic solution: $\cos(\frac{\pi \cdot x}{2}) \exp(-\frac{\pi^2 \cdot t}{2})$
 
-First, run ASGarD selecting the diffusion_1 PDE and 1 time step.
+First, run ASGarD selecting the diffusion_1 PDE, implicit time advance, 1 time step, and real-space output every 1 time step.
 ```
-./asgard -p diffusion_1 -n 1
+./asgard -p diffusion_1 -i -n 1 -r 1
 ```
 This matches the analytic solution at t=0. $f(0,0) = 1$ and $f(1,0) = 0$.
 
-![diffusion_1](https://user-images.githubusercontent.com/5920552/209232228-9d4da480-06bb-4436-8c61-22bc0ebd9a94.svg)
+![diffusion_1](https://github.com/project-asgard/asgard/assets/5920552/1a9acdd6-b760-47f5-bcd3-a057fa3b2589)
 
 Next, run for 1000 time-steps. After each calculation the figure will be updated.
 ```
-./asgard -p diffusion_1 -n 1000
+./asgard -p diffusion_1 -i -n 1000 -r 1
 ```
+
 
 ![diffusion_1_1000](https://user-images.githubusercontent.com/5920552/209232231-8a7b2a3e-c4e1-4b86-82aa-febc37211e5f.svg)
 
