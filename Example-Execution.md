@@ -12,7 +12,7 @@ Analytic solution: $\cos(\frac{\pi \cdot x}{2}) \exp(-\frac{\pi^2 \cdot t}{2})$
 
 First, run ASGarD selecting the diffusion_1 PDE, implicit time advance, 1 time step, and real-space output every 1 time step.
 ```
-./asgard -p diffusion_1 -i -n 1 -r 1
+./asgard -p diffusion_1 -i -n 1 --plot_freq 1
 ```
 This matches the analytic solution at t=0. $f(0,0) = 1$ and $f(1,0) = 0$.
 
@@ -20,11 +20,9 @@ This matches the analytic solution at t=0. $f(0,0) = 1$ and $f(1,0) = 0$.
 
 Next, run for 1000 time-steps. After each calculation the figure will be updated.
 ```
-./asgard -p diffusion_1 -i -n 1000 -r 1
+./asgard -p diffusion_1 -i -n 1000 --plot_freq 1
 ```
-
-
-![diffusion_1_1000](https://user-images.githubusercontent.com/5920552/209232231-8a7b2a3e-c4e1-4b86-82aa-febc37211e5f.svg)
+![diffusion_1_1000](https://github.com/project-asgard/asgard/assets/5920552/964e19c2-c292-4827-af79-86ee5e0e2efd)
 
 The final figure shows $f(0,t)$ decreasing with time, matching the analytic solution.
 
@@ -32,17 +30,16 @@ Lastly, let's increase the precision of this calculation. Increasing the number 
 and maximum (`-m`) hierarchical levels (resolution) results in a denser grid.
 
 ```
-./asgard -p diffusion_1 -n 1 -d 3 -l 4 -m 4
+./asgard -p diffusion_1 -n 1 -d 3 -l 4 -m 4 --plot_freq 1
 ```
 
-![diffusion_1_d3_l4](https://user-images.githubusercontent.com/5920552/209232233-fcc89327-0ee5-49d5-b411-71d01353ecb8.svg)
+![diffusion_1_d3_l4](https://github.com/project-asgard/asgard/assets/5920552/32ba2720-a7ad-4114-89dc-ec2fa0612a65)
 
 ```
 ./asgard -p diffusion_1 -n 1000 -d 3 -l 4 -m 4
 ```
 
-![diffusion1_1000](https://user-images.githubusercontent.com/5920552/218175278-6365d8d1-5fb5-4398-a226-f59d71e955be.svg)
-
+![diffusion_1_d3_l4_1000](https://github.com/project-asgard/asgard/assets/5920552/b0d46f43-b94b-4785-b255-4bbe4a258966)
 
 * 2D Continuity Equation
 
