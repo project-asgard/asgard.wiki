@@ -20,7 +20,7 @@ This matches the analytic solution at t=0. $f(0,0) = 1$ and $f(1,0) = 0$.
 
 Next, run for 1000 time-steps. After each calculation the figure will be updated.
 ```
-./asgard -p diffusion_1 -i -n 1000 --plot_freq 1
+./asgard -p diffusion_1 -i -n 1000 --plot_freq 10
 ```
 ![diffusion_1_1000](https://github.com/project-asgard/asgard/assets/5920552/964e19c2-c292-4827-af79-86ee5e0e2efd)
 
@@ -36,10 +36,24 @@ and maximum (`-m`) hierarchical levels (resolution) results in a denser grid.
 ![diffusion_1_d3_l4](https://github.com/project-asgard/asgard/assets/5920552/32ba2720-a7ad-4114-89dc-ec2fa0612a65)
 
 ```
-./asgard -p diffusion_1 -n 1000 -d 3 -l 4 -m 4
+./asgard -p diffusion_1 -n 1000 -d 3 -l 4 -m 4 --plot_freq 10
 ```
 
 ![diffusion_1_d3_l4_1000](https://github.com/project-asgard/asgard/assets/5920552/b0d46f43-b94b-4785-b255-4bbe4a258966)
+
+Lastly, let's enable adaptivity with the `--adapt` option and set `--thresh 1e-4`.
+
+```
+ ./asgard -p diffusion_1 -n 1 -d 3 -l 5 -m 10 --adapt --thresh 1e-4 --plot_freq 1
+```
+
+ The refined grid contains 12 elems or 36 DOF. Compared with the full grid solution
+
+```
+ ./asgard -p diffusion_1 -n 1 -d 3 -l 5 -m 10 -f --plot_freq 1
+```
+
+DOF / FG DOF = 36/96 =  0.375
 
 * 2D Continuity Equation
 
