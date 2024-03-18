@@ -47,11 +47,15 @@ Lastly, let's enable adaptivity with the `--adapt` option and set `--thresh 1e-4
  ./asgard -p diffusion_1 -n 1 -d 3 -l 5 -m 10 --adapt --thresh 1e-4 --plot_freq 1
 ```
 
+![diffusion_1_adaptivity](https://github.com/project-asgard/asgard/assets/5920552/353b4b61-d690-424b-b901-41fea57cda11)
+
  The refined grid contains 12 elems or 36 DOF. Compared with the full grid solution
 
 ```
  ./asgard -p diffusion_1 -n 1 -d 3 -l 5 -m 10 -f --plot_freq 1
 ```
+
+![diffusion_1_fg](https://github.com/project-asgard/asgard/assets/5920552/9f644767-6905-4944-8881-9fffdae0d844)
 
 DOF / FG DOF = 36/96 =  0.375
 
