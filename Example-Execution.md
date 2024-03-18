@@ -69,12 +69,12 @@ with analytic solution
 
 $f(x,y,t) =  \cos(\pi * x) \cdot \cos(2 \pi * y) \cdot \sin(2 \cdot t)$
 
-Use the `-p continuity_2` option to select the 2D continuity equation. Let's start with a higher precision calculation. Notice that in 2 dimensions and the starting (`-l`) and maximum (`-m`) hierarchical levels (resolution) take a string containing two values.
+Use the `-p continuity_2` option to select the 2D continuity equation. Let's start with a higher precision calculation. Notice that in 2 dimensions and the starting (`-l`) hierarchical levels (resolution) takes a string containing two values.
 
 First, start with `-n 1` to get the initial values at t=0.
  
 ```
-./asgard -p continuity_2 -n 1 -d 3 -l "4 4" -m "4 4"
+./asgard -p continuity_2 -n 1 -d 3 -l "4 4" -m 4 --plot_freq 1
 ```
 ![continuity_2d_min](https://user-images.githubusercontent.com/5920552/218197759-83098292-c569-4101-a13e-5f803220f340.svg)
 
