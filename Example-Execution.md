@@ -107,5 +107,6 @@ Relative difference (numeric-analytic) [wavelet]: 0.158717 %
 
 ```
 ./asgard -p continuity_6 -n 60 -d 3 -f
+```
 degrees of freedom: 2985984
 Relative difference (numeric-analytic) [wavelet]: 0.00313217 %
