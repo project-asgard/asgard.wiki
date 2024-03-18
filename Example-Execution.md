@@ -128,4 +128,3 @@ that's flowing, this means that the amount of mass at some location will
 change over time since the fluid is displaced over the neighboring region.
 
 ![continuity_1](https://user-images.githubusercontent.com/5920552/209234308-0548d08b-4d5c-4b28-afff-60020038e41f.svg)
-![continuity_1_d6,_l6](https://user-images.githubusercontent.com/5920552/209234309-d7f8a14c-cb3b-4fd2-9517-3d1006c83162.svg) -->
