@@ -96,3 +96,16 @@ Relative difference (numeric-analytic) [wavelet]: 1.05497 %
 2304 DOF
 Relative difference (numeric-analytic) [wavelet]: 0.0653147 %
 
+* 6D Continuity Equation
+
+```
+./asgard -p continuity_6 -n 60 -d 3 
+```
+
+degrees of freedom: 24786
+Relative difference (numeric-analytic) [wavelet]: 0.158717 %
+
+```
+./asgard -p continuity_6 -n 60 -d 3 -f
+degrees of freedom: 2985984
+Relative difference (numeric-analytic) [wavelet]: 0.00313217 %
