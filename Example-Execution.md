@@ -66,7 +66,7 @@ $\frac{\partial f}{\partial t} + \frac{\partial f}{\partial x} + \frac{\partial 
 
 with analytic solution
 
-$f(x,y,t) =  \cos(\pi x)\cos(2 \pi y) \cdot \sin(2t)$ 
+$f(x,y,t) =  \cos(\pi x)\cos(2 \pi y)\sin(2t)$ 
 
 Use the `-p continuity_2` option to select the 2D continuity equation. Let's start with a higher precision calculation. Notice that in 2 dimensions and the starting (`-l`) hierarchical levels (resolution) takes a string containing two values.
 
