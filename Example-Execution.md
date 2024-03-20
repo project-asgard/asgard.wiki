@@ -68,6 +68,8 @@ with analytic solution
 
 $f(x,y,t) =  \cos(\pi x)\cos(2 \pi y)\sin(2t)$ 
 
+Note that this solution is a function in $(x,y)$ that is scaled in time.
+
 Use the `-p continuity_2` option to select the 2D continuity equation. Let's start with a higher precision calculation. Notice that in 2 dimensions and the starting (`-l`) hierarchical levels (resolution) takes a string containing two values.
 
 First, start with `-n 1` to get the initial values at t=0.
@@ -77,7 +79,7 @@ First, start with `-n 1` to get the initial values at t=0.
 ```
 ![continuity_2d_min](https://user-images.githubusercontent.com/5920552/218197759-83098292-c569-4101-a13e-5f803220f340.svg)
 
-We note that the y-axis is multiplied $\pm10^{-3}$ and therefore is in agreement with of analytic solution of 0.
+Note we are in agreement with of analytic solution of 0.
 
 Next, we run for 627 time steps, which should display the greatest amplitude.
 
@@ -95,7 +97,9 @@ Relative difference (numeric-analytic) [wavelet]: 1.05497 %
 2304 DOF
 Relative difference (numeric-analytic) [wavelet]: 0.0653147 %
 
-* 6D Continuity Equation
+* 6D Continuity Equation $f = f(x,y,z,v_x,v_y,v_z)$ where
+
+$\frac{\partial f}{\partial t} + \frac{\partial f}{\partial x} + \frac{\partial f}{\partial y} + 3\frac{\partial f}{\partial z} + 4\frac{\partial f}{\partial v_x} + 3\frac{\partial f}{\partial v_y} + 2\frac{\partial f}{\partial v_z} = S$ //Add source
 
 ```
 ./asgard -p continuity_6 -n 60 -d 3 
