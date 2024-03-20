@@ -7,7 +7,7 @@ Example PDE using the 1D Diffusion Equation. This example PDE is time dependent
 (although not all the terms are time dependent). This implies the need for
 an initial condition.
 
-PDE: $\frac{df}{dt} = \frac{d^2 f}{dx^2} + \cos(\frac{pi x}{2})$
+PDE: $\frac{df}{dt} = \frac{d^2 f}{dx^2} + \exp(-\frac{\pi^2}{2})\cos(\frac{\pi^2 x}{4})$
 
 
 Analytic solution: $\cos(\frac{\pi \cdot x}{2}) \exp(-\frac{\pi^2 \cdot t}{2})$
