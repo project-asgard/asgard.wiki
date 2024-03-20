@@ -62,11 +62,11 @@ DOF / FG DOF = 36/96 =  0.375
 
 Consider the continuity equation in two dimensions
 
-$\frac{df}{dt} + v_x \cdot \frac{df}{dx} + v_y \cdot \frac{df}{dy} = 0$
+$\frac{\partial f}{\partial t} + \frac{\partial f}{\partial x} + \frac{\partial f}{\partial y} = 0$ //Add source1 + source 2
 
 with analytic solution
 
-$f(x,y,t) =  \cos(\pi * x) \cdot \cos(2 \pi * y) \cdot \sin(2 \cdot t)$
+$f(x,y,t) =  \cos(\pi x)\cos(2 \pi y) \cdot \sin(2t)$ 
 
 Use the `-p continuity_2` option to select the 2D continuity equation. Let's start with a higher precision calculation. Notice that in 2 dimensions and the starting (`-l`) hierarchical levels (resolution) takes a string containing two values.
 
