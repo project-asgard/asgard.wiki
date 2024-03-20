@@ -113,3 +113,11 @@ Relative difference (numeric-analytic) [wavelet]: 0.158717 %
 ```
 degrees of freedom: 2985984
 Relative difference (numeric-analytic) [wavelet]: 0.00313217 %
+
+* Vlasov Problem
+
+We now solve the Sod Shock Tube example of the Vlasov-Lenard-Bernstein Equation
+
+$\frac{\partial f}{\partial t} + v \frac{\partial f}{\partial x} = \nu \frac{\partial}{\partial v}( (v-u_f) f + \theta_f \frac{\partial f}{\partial v}) $ 
+
+where $u_f$ and $\theta_f$ are the bulk-velocity and temperature of the distribution $f(x,v,t)$ and $\nu>0$ is the collision frequency.
