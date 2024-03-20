@@ -7,7 +7,9 @@ Example PDE using the 1D Diffusion Equation. This example PDE is time dependent
 (although not all the terms are time dependent). This implies the need for
 an initial condition.
 
-PDE: $\frac{df}{dt} = \frac{d^2 f}{dx^2}$
+PDE: $\frac{df}{dt} = \frac{d^2 f}{dx^2} + \cos(\frac{pi x}{2})$
+
+
 Analytic solution: $\cos(\frac{\pi \cdot x}{2}) \exp(-\frac{\pi^2 \cdot t}{2})$
 
 First, run ASGarD selecting the diffusion_1 PDE, implicit time advance, 1 time step, and real-space output every 1 time step.
