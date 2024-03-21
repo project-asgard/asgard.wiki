@@ -132,3 +132,7 @@ We now solve the Sod Shock Tube example of the Vlasov-Lenard-Bernstein Equation
 $\frac{\partial f}{\partial t} + v \frac{\partial f}{\partial x} = \nu \frac{\partial}{\partial v}( (v-u_f) f + \theta_f \frac{\partial f}{\partial v}) $ 
 
 where $u_f$ and $\theta_f$ are the bulk-velocity and temperature of the distribution $f(x,v,t)$ and $\nu>0$ is the collision frequency.
+
+```
+./asgard -p vlasov -d 3 -l "6 5" -x -t 8e-4 -n 125 -m 6 --kron-mode dense --wave_freq 25 --inner_it 50 --tol 1e-6 --adapt --max_adapt_levels "6 5" --thresh 1e-4
+```
