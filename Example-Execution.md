@@ -92,42 +92,38 @@ The slices are slightly offset from 0. At $y=0.125$, we see the amplitude matche
 
 ![continuity_2d_max](https://github.com/project-asgard/asgard/assets/5920552/990fae94-a45d-4816-96aa-33ca8c5ad5ab)
 
-432 DOF
-Relative difference (numeric-analytic) [wavelet]: 1.05497 %
-
-2304 DOF
-Relative difference (numeric-analytic) [wavelet]: 0.0653147 %
+Comparing sparse grid and full grid (`-f`) solutions, we observe 432 vs 2304 degrees of freedom. The relative difference between the numeric and analytic solution is 1.055% and 0.065%, respectively.
 
 * 6D Continuity Equation $f = f(x,y,z,v_x,v_y,v_z)$ where
 
 $\frac{\partial f}{\partial t} + \frac{\partial f}{\partial x} + \frac{\partial f}{\partial y} + 3\frac{\partial f}{\partial z} + 4\frac{\partial f}{\partial v_x} + 3\frac{\partial f}{\partial v_y} + 2\frac{\partial f}{\partial v_z} = S$ 
 
-and
+and 
 
-$S = 2 \cos(\pi x)\sin(\frac{pi y}{2})\cos(\frac{\pi z}{3})\cos(\frac{\pi vx}{10})\cos(\frac{\pi vy}{20})\cos(\frac{\pi vz}{30})\cos(2t) + 
-\frac{\pi}{2}\cos(\pi x)\cos(\frac{pi y}{2})\cos(\frac{\pi z}{3})\cos(\frac{\pi vx}{10})\sin(\frac{\pi vy}{20})\cos(\frac{\pi vz}{30})\sin(2t) -
-\pi \sin(\pi x)\sin(\frac{pi y}{2})\cos(\frac{\pi z}{3})\cos(\frac{\pi vx}{10})\sin(\frac{\pi vy}{20})\cos(\frac{\pi vz}{30})\sin(2t) -
-\pi \cos(\pi x)\sin(\frac{pi y}{2})\sin(\frac{\pi z}{3})\cos(\frac{\pi vx}{10})\sin(\frac{\pi vy}{20})\cos(\frac{\pi vz}{30})\sin(2t) +
-\frac{3\pi}{20}\cos(\pi x)\sin(\frac{pi y}{2})\cos(\frac{\pi z}{3})\cos(\frac{\pi vx}{10})\cos(\frac{\pi vy}{20})\cos(\frac{\pi vz}{30})\sin(2t) -
-\frac{2 \pi}{5}\cos(\pi x)\sin(\frac{pi y}{2})\cos(\frac{\pi z}{3})\sin(\frac{\pi vx}{10})\sin(\frac{\pi vy}{20})\cos(\frac{\pi vz}{30})\sin(2t) -
-\frac{\pi}{15}\cos(\pi x)\sin(\frac{pi y}{2})\cos(\frac{\pi z}{3})\cos(\frac{\pi vx}{10})\sin(\frac{\pi vy}{20})\sin(\frac{\pi vz}{30})\sin(2t)$
+$$
+\begin{aligned}
+S = & \\
+& 2 \cos(\pi x)\sin(\frac{pi y}{2})\cos(\frac{\pi z}{3})\cos(\frac{\pi vx}{10})\cos(\frac{\pi vy}{20})\cos(\frac{\pi vz}{30})\cos(2t) + \\
+& \frac{\pi}{2}\cos(\pi x)\cos(\frac{pi y}{2})\cos(\frac{\pi z}{3})\cos(\frac{\pi vx}{10})\sin(\frac{\pi vy}{20})\cos(\frac{\pi vz}{30})\sin(2t) - \\
+&\pi \sin(\pi x)\sin(\frac{pi y}{2})\cos(\frac{\pi z}{3})\cos(\frac{\pi vx}{10})\sin(\frac{\pi vy}{20})\cos(\frac{\pi vz}{30})\sin(2t) - \\
+&\pi \cos(\pi x)\sin(\frac{pi y}{2})\sin(\frac{\pi z}{3})\cos(\frac{\pi vx}{10})\sin(\frac{\pi vy}{20})\cos(\frac{\pi vz}{30})\sin(2t) + \\
+&\frac{3\pi}{20}\cos(\pi x)\sin(\frac{pi y}{2})\cos(\frac{\pi z}{3})\cos(\frac{\pi vx}{10})\cos(\frac{\pi vy}{20})\cos(\frac{\pi vz}{30})\sin(2t) - \\
+&\frac{2 \pi}{5}\cos(\pi x)\sin(\frac{pi y}{2})\cos(\frac{\pi z}{3})\sin(\frac{\pi vx}{10})\sin(\frac{\pi vy}{20})\cos(\frac{\pi vz}{30})\sin(2t) - \\
+&\frac{\pi}{15}\cos(\pi x)\sin(\frac{pi y}{2})\cos(\frac{\pi z}{3})\cos(\frac{\pi vx}{10})\sin(\frac{\pi vy}{20})\sin(\frac{\pi vz}{30})\sin(2t) 
+\end{aligned}
+$$
 
-
-
-//Add source
+This can be solved for 60 timesteps, degree 3 with the following command-line arguments
 
 ```
 ./asgard -p continuity_6 -n 60 -d 3 
 ```
-
-degrees of freedom: 24786
-Relative difference (numeric-analytic) [wavelet]: 0.158717 %
-
+The corresponding full-grid calculation can be solved with the following command-line arguments
 ```
 ./asgard -p continuity_6 -n 60 -d 3 -f
 ```
-degrees of freedom: 2985984
-Relative difference (numeric-analytic) [wavelet]: 0.00313217 %
+
+Comparing sparse and full grid solutions, we use 24786 and 2985984 DOF. The relative difference between the numeric andanalytic solution is 0.159% and 0.003%, respectively.
 
 * Vlasov Problem
 
