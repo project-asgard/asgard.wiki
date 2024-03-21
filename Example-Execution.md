@@ -60,6 +60,8 @@ DOF / FG DOF = 36/96 =  0.375
 
 * 2D Continuity Equation
 
+* the plotted result may be transposed. See issue [#675](https://github.com/project-asgard/asgard/issues/675)
+
 Consider the continuity equation in two dimensions
 
 $\frac{\partial f}{\partial t} + \frac{\partial f}{\partial x} + \frac{\partial f}{\partial y} = 2 \sin(2 \pi x) \cos(2t) + \cos(\pi y) \sin(2 t)$
@@ -126,6 +128,9 @@ The corresponding full-grid calculation can be solved with the following command
 Comparing sparse and full grid solutions, we use 24786 and 2985984 DOF. The relative difference between the numeric andanalytic solution is 0.159% and 0.003%, respectively.
 
 * Vlasov Problem
+
+* this currently fails to converge with `KRON_MODE_GLOBAL=ON`
+* the plotted result may be transposed. See issue [#675](https://github.com/project-asgard/asgard/issues/675)
 
 We now solve the Sod Shock Tube example of the Vlasov-Lenard-Bernstein Equation
 
