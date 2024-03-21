@@ -104,8 +104,7 @@ and
 
 $$
 \begin{aligned}
-S = & \\
-& 2 \cos(\pi x)\sin(\frac{pi y}{2})\cos(\frac{\pi z}{3})\cos(\frac{\pi vx}{10})\cos(\frac{\pi vy}{20})\cos(\frac{\pi vz}{30})\cos(2t) + \\
+S = & 2 \cos(\pi x)\sin(\frac{pi y}{2})\cos(\frac{\pi z}{3})\cos(\frac{\pi vx}{10})\cos(\frac{\pi vy}{20})\cos(\frac{\pi vz}{30})\cos(2t) + \\
 & \frac{\pi}{2}\cos(\pi x)\cos(\frac{pi y}{2})\cos(\frac{\pi z}{3})\cos(\frac{\pi vx}{10})\sin(\frac{\pi vy}{20})\cos(\frac{\pi vz}{30})\sin(2t) - \\
 &\pi \sin(\pi x)\sin(\frac{pi y}{2})\cos(\frac{\pi z}{3})\cos(\frac{\pi vx}{10})\sin(\frac{\pi vy}{20})\cos(\frac{\pi vz}{30})\sin(2t) - \\
 &\pi \cos(\pi x)\sin(\frac{pi y}{2})\sin(\frac{\pi z}{3})\cos(\frac{\pi vx}{10})\sin(\frac{\pi vy}{20})\cos(\frac{\pi vz}{30})\sin(2t) + \\
