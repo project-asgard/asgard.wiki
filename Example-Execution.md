@@ -62,7 +62,7 @@ DOF / FG DOF = 36/96 =  0.375
 
 Consider the continuity equation in two dimensions
 
-$\frac{\partial f}{\partial t} + \frac{\partial f}{\partial x} + \frac{\partial f}{\partial y} = 0$ //Add source1 + source 2
+$\frac{\partial f}{\partial t} + \frac{\partial f}{\partial x} + \frac{\partial f}{\partial y} = 2 \sin(2 \pi x) \cos(2t) + \cos(\pi y) \sin(2 t)$
 
 with analytic solution
 
@@ -77,19 +77,20 @@ First, start with `-n 1` to get the initial values at t=0.
 ```
 ./asgard -p continuity_2 -n 1 -d 3 -l "4 4" -m 4 --plot_freq 1
 ```
-![continuity_2d_min](https://user-images.githubusercontent.com/5920552/218197759-83098292-c569-4101-a13e-5f803220f340.svg)
+
+![continuity_2d_min](https://github.com/project-asgard/asgard/assets/5920552/3a970493-daa0-4e27-9c0f-ce26c956d8bf)
 
 Note we are in agreement with of analytic solution of 0.
 
 Next, we run for 627 time steps, which should display the greatest amplitude.
 
 ```
-./asgard -p continuity_2 -n 627 -d 3 -l "4 4" -m "4 4"
+./asgard -p continuity_2 -n 627 -d 3 -l "4 4" -m 4 --plot_freq 1
 ```
 
 The slices are slightly offset from 0. At $y=0.125$, we see the amplitude matches $\cos(2 \cdot \pi \cdot 0.125) = 0.707$ At $x=0.0625$, we see the amplitude matches $\cos(\pi \cdot 0.0625) = 0.981$.
 
-![continuity_2d_max](https://user-images.githubusercontent.com/5920552/218197764-5efcdcb1-27ad-442c-bc09-b44031ff0163.svg)
+![continuity_2d_max](https://github.com/project-asgard/asgard/assets/5920552/990fae94-a45d-4816-96aa-33ca8c5ad5ab)
 
 432 DOF
 Relative difference (numeric-analytic) [wavelet]: 1.05497 %
@@ -99,7 +100,21 @@ Relative difference (numeric-analytic) [wavelet]: 0.0653147 %
 
 * 6D Continuity Equation $f = f(x,y,z,v_x,v_y,v_z)$ where
 
-$\frac{\partial f}{\partial t} + \frac{\partial f}{\partial x} + \frac{\partial f}{\partial y} + 3\frac{\partial f}{\partial z} + 4\frac{\partial f}{\partial v_x} + 3\frac{\partial f}{\partial v_y} + 2\frac{\partial f}{\partial v_z} = S$ //Add source
+$\frac{\partial f}{\partial t} + \frac{\partial f}{\partial x} + \frac{\partial f}{\partial y} + 3\frac{\partial f}{\partial z} + 4\frac{\partial f}{\partial v_x} + 3\frac{\partial f}{\partial v_y} + 2\frac{\partial f}{\partial v_z} = S$ 
+
+and
+
+$S = 2 \cos(\pi x)\sin(\frac{pi y}{2})\cos(\frac{\pi z}{3})\cos(\frac{\pi vx}{10})\cos(\frac{\pi vy}{20})\cos(\frac{\pi vz}{30})\cos(2t) + 
+\frac{\pi}{2}\cos(\pi x)\cos(\frac{pi y}{2})\cos(\frac{\pi z}{3})\cos(\frac{\pi vx}{10})\sin(\frac{\pi vy}{20})\cos(\frac{\pi vz}{30})\sin(2t) -
+\pi \sin(\pi x)\sin(\frac{pi y}{2})\cos(\frac{\pi z}{3})\cos(\frac{\pi vx}{10})\sin(\frac{\pi vy}{20})\cos(\frac{\pi vz}{30})\sin(2t) -
+\pi \cos(\pi x)\sin(\frac{pi y}{2})\sin(\frac{\pi z}{3})\cos(\frac{\pi vx}{10})\sin(\frac{\pi vy}{20})\cos(\frac{\pi vz}{30})\sin(2t) +
+\frac{3\pi}{20}\cos(\pi x)\sin(\frac{pi y}{2})\cos(\frac{\pi z}{3})\cos(\frac{\pi vx}{10})\cos(\frac{\pi vy}{20})\cos(\frac{\pi vz}{30})\sin(2t) -
+\frac{2 \pi}{5}\cos(\pi x)\sin(\frac{pi y}{2})\cos(\frac{\pi z}{3})\sin(\frac{\pi vx}{10})\sin(\frac{\pi vy}{20})\cos(\frac{\pi vz}{30})\sin(2t) -
+\frac{\pi}{15}\cos(\pi x)\sin(\frac{pi y}{2})\cos(\frac{\pi z}{3})\cos(\frac{\pi vx}{10})\sin(\frac{\pi vy}{20})\sin(\frac{\pi vz}{30})\sin(2t)$
+
+
+
+//Add source
 
 ```
 ./asgard -p continuity_6 -n 60 -d 3 
