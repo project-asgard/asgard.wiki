@@ -136,3 +136,5 @@ where $u_f$ and $\theta_f$ are the bulk-velocity and temperature of the distribu
 ```
 ./asgard -p vlasov -d 3 -l "6 5" -x -t 8e-4 -n 125 -m 6 --kron-mode dense --wave_freq 25 --inner_it 50 --tol 1e-6 --adapt --max_adapt_levels "6 5" --thresh 1e-4
 ```
+![vlasov](https://github.com/project-asgard/asgard/assets/5920552/dae87f1a-666d-4835-b822-67e32ff3c4e3)
+
